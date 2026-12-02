@@ -25,7 +25,7 @@ export function SelectedWork() {
   }, [active])
   return (
     <section className="selected-work section" id="work">
-      <Reveal><div className="selected-heading"><div><span className="eyebrow">01 / SELECTED WORK + CAPABILITIES</span><h2 className="display">DIFFERENT DISCIPLINES.<br />ONE CREATIVE APPROACH.</h2></div><p>Real-world production thinking meets emerging technology. Explore each discipline to see our approach and what we can create together.</p></div></Reveal>
+      <Reveal><div className="selected-heading"><div><span className="eyebrow">01 / SELECTED WORK + CAPABILITIES</span><h2 className="display">DIFFERENT DISCIPLINES.<br />ONE CREATIVE APPROACH.</h2></div><div className="selected-intro"><p>Real-world production thinking meets emerging technology. Explore each discipline to see our approach and what we can create together.</p><a className="portfolio-cta" href="/work">EXPLORE OUR PORTFOLIO <span aria-hidden="true">↗</span></a></div></div></Reveal>
       <div className="selected-grid">
         {projects.map(p => <Reveal key={p.id}><article className={`selected-card selected-${p.theme} ${p.wide ? "selected-wide" : ""}`}>
           <button type="button" className="selected-media selected-open" onClick={() => setActive(p)} aria-label={`Explore ${p.type}`}>

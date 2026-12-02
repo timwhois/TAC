@@ -773,6 +773,10 @@ button {
 .selected-heading{display:grid;grid-template-columns:1.3fr .7fr;gap:3rem;align-items:end;margin-bottom:2.5rem}
 .selected-heading h2{font-size:clamp(2.7rem,6.8vw,6.6rem);margin:1rem 0 0}
 .selected-heading p{font-size:1rem;line-height:1.7;max-width:410px;color:rgba(242,240,235,.68)}
+.selected-intro{display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem}
+.portfolio-cta{display:inline-flex;align-items:center;gap:20px;min-height:48px;padding:0 28px;background:var(--mint);border:1px solid var(--mint);color:#071d17;font:700 12px/1 var(--font-body);letter-spacing:.14em;white-space:nowrap;transition:background .2s,transform .2s}
+.portfolio-cta:hover{background:#48c693;transform:translateY(-1px)}
+.portfolio-cta:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .selected-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
 .selected-grid>.reveal{min-width:0}
 .selected-grid>.reveal:has(.selected-wide){grid-column:span 2}
