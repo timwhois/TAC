@@ -74,6 +74,7 @@ function App() {
             </a>
           ))}
         </nav>
+        <p className="company-details">Third Axis Creative Ltd · Registered in England and Wales No. 17608486 · Registered office: 82a James Carter Road, Mildenhall, United Kingdom, IP28 7DE</p>
         <div className="footer-row">
           <span>© 2026 THIRD AXIS CREATIVE · PETERBOROUGH, UK · INDEPENDENT CREATIVE PRODUCTION & TECHNOLOGY</span>
           <div className="footer-links">

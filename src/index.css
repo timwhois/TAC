@@ -2121,3 +2121,5 @@ html,body { overflow-x:clip; }
   .nav .nav-message-cta{margin-left:0}
 }
 @media (max-width:779px){.nav .nav-message-cta{display:none}}
+
+.company-details { font-size: 13px; line-height: 1.6; margin: 24px 0; }
