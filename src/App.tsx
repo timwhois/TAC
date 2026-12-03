@@ -3,6 +3,7 @@ import { EditorialCursor } from "./components/EditorialCursor"
 import { Capabilities } from "./sections/Capabilities"
 import { Contact } from "./sections/Contact"
 import { Hero } from "./sections/Hero"
+import { PortfolioWall } from "./sections/PortfolioWall"
 import { SampleSystems } from "./sections/SampleSystems"
 import { SelectedWork } from "./sections/SelectedWork"
 import { Showcase } from "./sections/Showcase"
@@ -16,6 +17,7 @@ function App() {
 
       <main>
         <Hero />
+        <PortfolioWall />
         <div className="eyebrow" style={{padding:"22px clamp(20px,5vw,80px) 0",background:"var(--forest, #10271f)"}}>THIRD AXIS ORIGINALS // VENTURES</div>
         <Showcase
           id="shootless"
