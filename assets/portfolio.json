@@ -1,0 +1,20 @@
+[
+  {
+    "src": "https://www.shootless.co.uk/examples/campaign-concept.jpg",
+    "category": "ai",
+    "shape": "tall",
+    "alt": "Shootless AI fashion campaign example"
+  },
+  {
+    "src": "https://www.shootless.co.uk/examples/consistency-ecommerce.jpg",
+    "category": "ai",
+    "shape": "square",
+    "alt": "Shootless AI ecommerce model example"
+  },
+  {
+    "src": "https://www.shootless.co.uk/examples/ghost-mannequin-output.jpg",
+    "category": "ai",
+    "shape": "tall",
+    "alt": "Shootless AI on-model garment example"
+  }
+]
