@@ -27,3 +27,15 @@
 #portfolio .pw-viewer::backdrop{cursor:default!important}
 #portfolio .pw-viewer button:not(:disabled){cursor:pointer!important}
 #portfolio .pw-tile :is(.pw-open,.pw-image-button),#portfolio .pw-tile img{cursor:zoom-in!important}
+
+/* Pack complete images into variable-width columns of equal total height. */
+#portfolio .pw-group{display:flex;align-items:flex-start;flex:none;gap:2px;--pw-running-height:clamp(340px,39vw,535px)}
+#portfolio .pw-column{display:flex;flex-direction:column;flex:none;gap:2px;width:calc((var(--pw-running-height) - var(--pw-meta-px)) * var(--pw-scale))}
+#portfolio .pw-tile{display:grid;grid-template-rows:auto auto;width:100%;height:auto;border:0}
+#portfolio .pw-tile :is(.pw-open,.pw-image-button){height:auto}
+#portfolio .pw-tile img{width:100%;height:auto;object-fit:contain}
+#portfolio .pw-tile figcaption{height:18px;padding:0 6px;line-height:18px;box-sizing:border-box}
+#portfolio .pw-expanded{display:block;columns:4;column-gap:2px}
+#portfolio .pw-expanded[hidden]{display:none}
+#portfolio .pw-expanded .pw-tile{break-inside:avoid;margin:0 0 2px}
+@media(max-width:640px){#portfolio .pw-group{--pw-running-height:clamp(300px,100vw,415px)}#portfolio .pw-expanded{columns:2}}

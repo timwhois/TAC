@@ -75,7 +75,7 @@ export function mountPortfolioWall(root) {
   }
 
   function openViewer(index, btn, duplicate) {
-    opener = duplicate ? track.firstElementChild?.children[index]?.querySelector('button') || btn : btn;
+    opener = duplicate ? track.firstElementChild?.querySelectorAll('.pw-open')[index] || btn : btn;
     showViewer(index);
     dialog.showModal();
   }
@@ -119,6 +119,29 @@ export function mountPortfolioWall(root) {
     pause.hidden = !loopWidth;
   }
 
+  function packGroup(group, duplicate) {
+    const ratio = item => item.variants.at(-1).width / item.variants.at(-1).height;
+    for (let start=0; start<shown.length;) {
+      const first=ratio(shown[start]);
+      let count=first<0.83?1:Math.min(2,shown.length-start);
+      if (count===2&&first>2.25&&ratio(shown[start+1])>1.5&&shown[start+2]) count=3;
+      const col=document.createElement('div');
+      col.className='pw-column';
+      let inv=0;
+      for(let n=0;n<count;n++) inv+=1/ratio(shown[start+n]);
+      const scale=1/inv;
+      col.style.setProperty('--pw-scale',String(scale));
+      col.style.setProperty('--pw-meta-px',(count*18+(count-1)*2)+'px');
+      for(let n=0;n<count;n++) {
+        const fig=tile(shown[start+n],start+n,duplicate);
+        fig.querySelector('img').sizes='(max-width: 640px) '+Math.ceil(415*scale)+'px, '+Math.ceil(535*scale)+'px';
+        col.append(fig);
+      }
+      group.append(col);
+      start+=count;
+    }
+  }
+
   function render() {
     shown = items.filter(i => (filter === 'all' || i.kind === filter) &&
       (!category.value || i.category === category.value));
@@ -129,10 +152,8 @@ export function mountPortfolioWall(root) {
     const duplicate = document.createElement('div');
     duplicate.className = 'pw-group';
     duplicate.setAttribute('aria-hidden', 'true');
-    shown.forEach((item, index) => {
-      group.append(tile(item, index));
-      duplicate.append(tile(item, index, true));
-    });
+    packGroup(group,false);
+    packGroup(duplicate,true);
     if (expanded) fillExpanded();
     track.append(group, duplicate);
     pos = 0;
