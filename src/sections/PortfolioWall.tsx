@@ -16,7 +16,6 @@ export function PortfolioWall() {
         <div className="pw-controls" role="group" aria-label="Portfolio filters">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="photography" aria-pressed="false">Photography</button>
-          <button type="button" data-filter="ai" aria-pressed="false">AI production</button>
           <label className="pw-category-control">Category <select className="pw-category"><option value="">All categories</option></select></label>
           <button type="button" className="pw-pause">Pause scrolling</button>
         </div>
