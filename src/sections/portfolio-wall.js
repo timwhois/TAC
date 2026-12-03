@@ -131,7 +131,7 @@ export function mountPortfolioWall(root) {
       for(let n=0;n<count;n++) inv+=1/ratio(shown[start+n]);
       const scale=1/inv;
       col.style.setProperty('--pw-scale',String(scale));
-      col.style.setProperty('--pw-meta-px',(count*18+(count-1)*2)+'px');
+      col.style.setProperty('--pw-meta-px',((count-1)*2)+'px');
       for(let n=0;n<count;n++) {
         const fig=tile(shown[start+n],start+n,duplicate);
         fig.querySelector('img').sizes='(max-width: 640px) '+Math.ceil(415*scale)+'px, '+Math.ceil(535*scale)+'px';
