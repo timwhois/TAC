@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunette | Concept site by Third Axis Creative</title>
+<meta name="description" content="Lunette is a concept website by Third Axis Creative for a moonphase watchmaker, with a working dial, the live moon phase and a lunar-month slider.">
+<link rel="canonical" href="https://www.thirdaxis.co.uk/work/lunette">
+<meta name="theme-color" content="#142451">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lunette | Concept site by Third Axis Creative">
+<meta property="og:description" content="A concept website for a moonphase watchmaker, designed and built by Third Axis Creative.">
+<meta property="og:url" content="https://www.thirdaxis.co.uk/work/lunette">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#E7EBF1;color:#17213F;font-family:'Hanken Grotesk',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}a:hover{color:#B98F52}
+.serif{font-family:'Bodoni Moda',serif;font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{display:inline-block;text-decoration:none;border-radius:999px;padding:16px 28px;font-weight:600;font-size:16px;transition:background .25s,color .25s}
+.btn-light{background:#E7EBF1;color:#142451}
+.btn-line{border:1px solid #B98F52;color:#E7EBF1;padding:12px 22px;font-weight:500;font-size:15px}
+.btn:hover{background:#B98F52;color:#142451}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #B98F52;outline-offset:4px}
+/* concept bar */
+.tbar{background:#0A0A0C;color:#F2F0EB;font:500 13px/1.4 Inter,'Hanken Grotesk',sans-serif;letter-spacing:.02em}
+.tbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.tbar a{color:#2FA976;text-decoration:none;font-weight:600}
+.tbar a:hover{color:#48C693}
+/* hero */
+header.hero{background:#142451;color:#E7EBF1;position:relative;overflow:hidden}
+header.hero .wrap{position:relative}
+.halo{position:absolute;width:1100px;height:1100px;border-radius:50%}
+nav.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:28px;position:relative}
+.logo{font-family:'Bodoni Moda',serif;font-style:italic;font-size:30px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(16px,2.6vw,36px);font-size:15px}
+.links a{text-decoration:none}
+.hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:56px;margin-top:72px;position:relative}
+.hero h1{font-size:clamp(50px,6.4vw,92px);line-height:.98;letter-spacing:-.015em;margin:0}
+.hero p.lead{font-size:19px;line-height:1.55;color:#C3CBDD;margin:32px 0 0;max-width:460px}
+.dial-wrap{position:relative;width:min(500px,84vw);aspect-ratio:1}
+.orbit{position:absolute;inset:-7%;border-radius:50%;border:1px solid rgba(185,143,82,.45);animation:spin 40s linear infinite}
+.orbit i{position:absolute;width:14px;height:14px;border-radius:50%;background:#B98F52;left:50%;top:-7px;margin-left:-7px}
+.dial{position:absolute;inset:0;border-radius:50%;background:#E7EBF1;box-shadow:0 0 0 10px #B98F52,0 0 0 11px #8A6A3B,0 40px 80px rgba(5,10,30,.55);overflow:hidden}
+.tick{position:absolute;inset:0}
+.tick i{position:absolute;left:50%;top:3%;transform:translateX(-50%)}
+.aperture{position:absolute;left:22%;top:15%;width:56%;height:28%;border-radius:999px 999px 0 0;overflow:hidden;background:#142451;box-shadow:inset 0 6px 14px rgba(0,0,0,.45)}
+.disc{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;border-radius:50%;animation:spin 48s linear infinite}
+.moon{position:absolute;left:34%;width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 35%,#F7EED8,#D9B97E 70%)}
+.star{position:absolute;border-radius:50%;background:#E7EBF1;opacity:.8}
+.hump{position:absolute;top:50%;width:50%;height:100%;border-radius:50%;background:#E7EBF1}
+.hand{position:absolute;left:50%;bottom:50%;border-radius:2px;transform-origin:50% 100%;animation-name:spin;animation-timing-function:linear;animation-iteration-count:infinite}
+.pin{position:absolute;left:50%;top:50%;width:3.4%;aspect-ratio:1;border-radius:50%;background:#B98F52;transform:translate(-50%,-50%)}
+.note{margin:64px 0 0;font-size:14px;color:#AAB4CC;text-align:right;padding-bottom:96px}
+/* sections */
+h2.big{font-size:clamp(40px,4.6vw,64px);line-height:1;margin:0}
+.muted{color:#4C5670}
+.pad{padding-top:120px;padding-bottom:120px}
+.watches{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:56px 40px;margin-top:72px}
+.watch .face{position:relative;width:86%;margin:0 auto 32px;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #B98F52,0 30px 60px rgba(20,36,81,.25)}
+.watch .win{position:absolute;left:30%;top:20%;width:40%;height:20%;border-radius:999px 999px 0 0;overflow:hidden}
+.watch .wm{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;left:28%;top:32%}
+.watch .shade{position:absolute;inset:0;border-radius:50%;box-shadow:inset -26px 14px 0 rgba(10,18,44,.14)}
+.watch .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid #C5CCD8;padding-top:18px}
+.watch h3{font-size:30px;margin:0}
+.watch p{margin:14px 0 0;font-size:16px;line-height:1.55;color:#4C5670}
+.watch p.spec{font-size:14px;margin-top:10px}
+.tonight{background:#142451;color:#E7EBF1}
+.tonight .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:72px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px;border-top:1px solid #33447A;padding-top:28px}
+.read small{font-size:14px;color:#AAB4CC;display:block}
+.read strong{font-family:'Bodoni Moda',serif;font-weight:500;font-size:30px;display:block;margin-top:6px}
+input[type=range]{width:100%;margin-top:12px;height:44px;accent-color:#B98F52}
+#reset{margin-top:12px;background:transparent;cursor:pointer;font:inherit}
+.steps{list-style:none;padding:0;margin:72px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:48px 36px}
+.steps li{display:flex;flex-direction:column;gap:14px}
+.steps h3{font-size:26px;margin:0}
+.steps p{margin:0;font-size:16px;line-height:1.6;color:#4C5670}
+.visit{background:#142451;color:#E7EBF1;padding:120px clamp(20px,4vw,56px) 0}
+.arch{max-width:1000px;margin:0 auto;border:1px solid #B98F52;border-bottom:none;border-radius:999px 999px 0 0;padding:clamp(72px,10vw,140px) clamp(24px,6vw,96px) 80px;text-align:center}
+footer.foot{max-width:1240px;margin:0 auto;border-top:1px solid #33447A;padding:28px 0 36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:#AAB4CC}
+footer.foot a{text-underline-offset:4px}
+@media (max-width:640px){.hero-row{margin-top:48px;gap:48px}.note{text-align:left}.pad{padding-top:88px;padding-bottom:88px}}
+@media (prefers-reduced-motion:reduce){*{animation-play-state:paused!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="tbar"><div class="wrap">
+  <span>Lunette is a concept site, designed and built by Third Axis Creative.</span>
+  <a href="/work">Back to the portfolio</a>
+</div></div>
+
+<header class="hero" id="top">
+  <div class="halo" aria-hidden="true" style="background:#1C2F63;right:-420px;top:-260px"></div>
+  <div class="halo" aria-hidden="true" style="background:#142451;right:-300px;top:-330px"></div>
+  <div class="wrap">
+    <nav class="top" aria-label="Main">
+      <a href="#top" class="logo">
+        <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#B98F52"/><circle cx="33" cy="18" r="19" fill="#142451"/></svg>
+        Lunette
+      </a>
+      <div class="links">
+        <a href="#collection">Collection</a>
+        <a href="#tonight">The moon tonight</a>
+        <a href="#atelier">Atelier</a>
+        <a href="#visit" class="btn btn-line">Book a fitting</a>
+      </div>
+    </nav>
+
+    <div class="hero-row">
+      <div style="flex:1 1 440px;min-width:0;max-width:560px">
+        <h1 class="serif">We build watches that follow the moon.</h1>
+        <p class="lead">Lunette is a six-person workshop in Stamford making moonphase watches by hand. Every disc is painted in-house and set to the sky on the day you collect it.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:40px;align-items:center">
+          <a href="#visit" class="btn btn-light">Book a fitting</a>
+          <a href="#collection" style="font-size:16px;padding:16px 8px;text-underline-offset:6px">See the collection</a>
+        </div>
+      </div>
+      <div style="flex:1 1 420px;display:flex;justify-content:center;min-width:0">
+        <div class="dial-wrap">
+          <div class="orbit" aria-hidden="true"><i></i></div>
+          <div class="dial" id="dial" role="img" aria-label="A Lunette dial showing the current time, with the moonphase disc turning in its window">
+            <div class="aperture">
+              <div class="disc" id="disc">
+                <div class="moon" style="top:3%"></div>
+                <div class="moon" style="bottom:3%"></div>
+              </div>
+              <div class="hump" style="left:-25%"></div>
+              <div class="hump" style="right:-25%"></div>
+            </div>
+            <div class="serif" style="position:absolute;left:0;right:0;top:60%;text-align:center;font-style:italic;font-weight:400;font-size:clamp(16px,2.2vw,24px);color:#142451">Lunette</div>
+            <div style="position:absolute;left:0;right:0;top:67%;text-align:center;font-size:clamp(9px,1vw,11px);letter-spacing:.08em;color:#4C5670">Stamford</div>
+            <div class="hand" data-hand="h" style="width:1.6%;height:24%;margin-left:-.8%;background:#142451"></div>
+            <div class="hand" data-hand="m" style="width:1%;height:36%;margin-left:-.5%;background:#142451"></div>
+            <div class="hand" data-hand="s" style="width:.4%;height:42%;margin-left:-.2%;background:#B98F52"></div>
+            <div class="pin"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">The hands show your local time. The disc turns once every two lunar months, here sped up for the show.</p>
+  </div>
+</header>
+
+<section id="collection" class="wrap pad">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px">
+    <h2 class="big serif" style="max-width:620px">Three watches, one moon.</h2>
+    <p class="muted" style="margin:0;max-width:380px;font-size:17px;line-height:1.6">Each model carries the same 59-tooth moon disc, accurate to a day every 122 years. What changes is the sky you choose to put it in.</p>
+  </div>
+  <div class="watches" id="watches"></div>
+</section>
+
+<section id="tonight" class="tonight">
+  <div class="wrap pad">
+    <div style="flex:1 1 360px;display:flex;justify-content:center">
+      <svg viewBox="0 0 320 320" role="img" id="moon-svg" aria-label="Tonight's moon" style="width:min(380px,80vw);height:auto;overflow:visible">
+        <circle cx="160" cy="160" r="158" fill="none" stroke="rgba(185,143,82,0.4)" stroke-dasharray="2 8"/>
+        <circle cx="160" cy="160" r="130" fill="#1C2F63"/>
+        <path id="moon-path" fill="#F1E7CF" d=""/>
+      </svg>
+    </div>
+    <div style="flex:1 1 420px;min-width:0;max-width:520px">
+      <h2 class="big serif">The moon tonight</h2>
+      <p style="font-size:17px;line-height:1.6;color:#C3CBDD;margin:24px 0 0">This is the sky your watch would be set to if you collected it today. Drag through the month to see the disc move.</p>
+      <div class="read">
+        <div><small>Phase</small><strong id="phase">&nbsp;</strong></div>
+        <div><small>Lit</small><strong id="lit">&nbsp;</strong></div>
+      </div>
+      <label for="day" id="day-label" style="display:block;font-size:14px;color:#AAB4CC;margin-top:36px">Lunar day</label>
+      <input id="day" type="range" min="0" max="29.5" step="0.1" value="0">
+      <button type="button" id="reset" class="btn btn-line" hidden>Back to tonight</button>
+    </div>
+  </div>
+</section>
+
+<section id="atelier" class="wrap pad">
+  <h2 class="big serif" style="max-width:700px">Four weeks from drawing to your wrist.</h2>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<section id="visit" class="visit">
+  <div class="arch">
+    <h2 class="serif" style="font-size:clamp(40px,5.4vw,76px);line-height:1;margin:0">Come and watch the moon move.</h2>
+    <p style="font-size:18px;line-height:1.6;color:#C3CBDD;margin:28px auto 0;max-width:520px">The workshop is open Thursday to Saturday, 10 till 5, at 2 Mill Yard, Stamford. Fittings take an hour and come with tea.</p>
+    <a href="#top" class="btn btn-light" style="margin-top:40px">Book a fitting</a>
+  </div>
+  <footer class="foot">
+    <span>Lunette Watch Workshop, Stamford</span>
+    <a href="/work">A concept brand, designed and built by Third Axis Creative</a>
+  </footer>
+</section>
+
+<script>
+(function(){
+  if(window.self!==window.top){var tb=document.querySelector('.tbar');if(tb)tb.remove()}
+  var SYN=29.530588853;
+  var now=new Date();
+  var secs=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+  var age=(((now.getTime()-Date.UTC(2000,0,6,18,14))/864e5)%SYN+SYN)%SYN;
+
+  function el(tag,css,parent){var e=document.createElement(tag);if(css)e.style.cssText=css;if(parent)parent.appendChild(e);return e}
+  function moonPath(p,cx,cy,r){
+    var k=Math.cos(2*Math.PI*p),rx=(Math.abs(k)*r).toFixed(2),wax=p<.5,t=wax?(k>0?0:1):(k>0?1:0);
+    return 'M '+cx+' '+(cy-r)+' A '+r+' '+r+' 0 0 '+(wax?1:0)+' '+cx+' '+(cy+r)+' A '+rx+' '+r+' 0 0 '+t+' '+cx+' '+(cy-r)+' Z';
+  }
+  function setHand(h,period,offset){h.style.animationDuration=period+'s';h.style.animationDelay='-'+offset+'s'}
+
+  // Hero dial: ticks, stars, hands
+  var dial=document.getElementById('dial');
+  for(var i=0;i<60;i++){
+    var major=i%5===0,w=el('div',null,null);w.className='tick';w.style.transform='rotate('+(i*6)+'deg)';w.setAttribute('aria-hidden','true');
+    el('i','width:'+(major?3:1)+'px;height:'+(major?6:3)+'%;background:'+(major?'#142451':'#8C95AB'),w);
+    dial.insertBefore(w,dial.firstChild);
+  }
+  var disc=document.getElementById('disc');
+  for(var j=0;j<14;j++){
+    var a=j*2.39996,r=18+(j*37)%28,s=j%3?2:3,st=el('div','width:'+s+'px;height:'+s+'px;left:'+(50+r*Math.cos(a)).toFixed(1)+'%;top:'+(50+r*Math.sin(a)).toFixed(1)+'%',disc);st.className='star';
+  }
+  var periods={h:43200,m:3600,s:60};
+  dial.querySelectorAll('[data-hand]').forEach(function(h){var p=periods[h.dataset.hand];setHand(h,p,secs%p)});
+
+  // Collection
+  var models=[
+    {name:'Nocturne 38',price:'£4,850',face:'#142451',ink:'#E7EBF1',moon:'#D9B97E',sky:'#0B163A',off:0,desc:'Aventurine-blue dial in a brushed steel case. Hand-wound, with a 72-hour reserve.',spec:'38 mm steel, sapphire both sides, 40 m water resistance'},
+    {name:'Perigee 40',price:'£5,600',face:'#DCE1E9',ink:'#142451',moon:'#B98F52',sky:'#142451',off:1300,desc:'Frosted silver dial with a brass moon and our in-house automatic movement.',spec:'40 mm steel, display back, 50 m water resistance'},
+    {name:'Harvest 36',price:'£5,200',face:'#5B2630',ink:'#F1E7CF',moon:'#E9C9A0',sky:'#2C1118',off:2600,desc:'Oxblood lacquer and a rose-gold moon in our smallest case. Made in runs of 40.',spec:'36 mm rose gold, hand-wound, 30 m water resistance'}
+  ];
+  var wrap=document.getElementById('watches');
+  models.forEach(function(m){
+    var art=el('article',null,wrap);art.className='watch';
+    var face=el('div','background:'+m.face,art);face.className='face';face.setAttribute('role','img');face.setAttribute('aria-label',m.name+' dial');
+    var win=el('div','background:'+m.sky,face);win.className='win';
+    var mo=el('div','background:'+m.moon+';box-shadow:-14px 0 0 '+m.sky+' inset',win);mo.className='wm';
+    [['24%','4%',m.ink,43200,(secs+m.off)%43200],['36%','2.6%',m.ink,3600,(secs+m.off)%3600],['42%','.8%','#B98F52',60,secs%60]].forEach(function(h){
+      var d=el('div','height:'+h[0]+';width:'+h[1]+';margin-left:calc('+h[1]+' / -2);background:'+h[2],face);d.className='hand';setHand(d,h[3],h[4]);
+    });
+    el('div',null,face).className='shade';
+    var row=el('div',null,art);row.className='row';
+    var h3=el('h3',null,row);h3.className='serif';h3.textContent=m.name;
+    var pr=el('span','font-size:16px;font-weight:600',row);pr.textContent=m.price;
+    el('p',null,art).textContent=m.desc;
+    var sp=el('p',null,art);sp.className='spec';sp.textContent=m.spec;
+  });
+
+  // Atelier steps, marked by waxing phases
+  var steps=[
+    [.08,'Week one','Drawing the case','We sketch your case at full size and turn it from solid bar on our own lathe.'],
+    [.25,'Week two','Painting the disc','Two moons are gilded by hand onto a 59-tooth disc of blued steel.'],
+    [.4,'Week three','Regulating','The movement runs in five positions for ten days before we sign it off.'],
+    [.5,'Week four','Setting to the sky','On collection day we set the disc to that night’s moon, with you watching.']
+  ];
+  var ol=document.getElementById('steps');
+  steps.forEach(function(s){
+    var li=el('li',null,ol);
+    li.innerHTML='<svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#142451"/><path fill="#D9B97E" d="'+moonPath(s[0],24,24,22)+'"/></svg>';
+    var w=el('div','font-size:14px;color:#4C5670',li);w.textContent=s[1];
+    var h=el('h3',null,li);h.className='serif';h.textContent=s[2];
+    el('p',null,li).textContent=s[3];
+  });
+
+  // The moon tonight
+  var input=document.getElementById('day'),reset=document.getElementById('reset');
+  function name(p){
+    if(p<.03||p>.97)return 'New moon';if(p<.22)return 'Waxing crescent';if(p<.28)return 'First quarter';
+    if(p<.47)return 'Waxing gibbous';if(p<.53)return 'Full moon';if(p<.72)return 'Waning gibbous';
+    if(p<.78)return 'Last quarter';return 'Waning crescent';
+  }
+  function draw(day,today){
+    var p=day/SYN,n=name(p),lit=Math.round((1-Math.cos(2*Math.PI*p))/2*100)+'%';
+    document.getElementById('moon-path').setAttribute('d',moonPath(p,160,160,130));
+    document.getElementById('moon-svg').setAttribute('aria-label',n+', '+lit+' lit');
+    document.getElementById('phase').textContent=n;
+    document.getElementById('lit').textContent=lit;
+    document.getElementById('day-label').textContent='Lunar day '+(Math.floor(day)+1)+' of 29½';
+    reset.hidden=today;
+  }
+  input.value=age.toFixed(1);
+  draw(age,true);
+  input.addEventListener('input',function(){draw(parseFloat(input.value),false)});
+  reset.addEventListener('click',function(){input.value=age.toFixed(1);draw(age,true);input.focus()});
+})();
+</script>
+</body>
+</html>
