@@ -50,11 +50,10 @@ nav.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-bet
 .dial{position:absolute;inset:0;border-radius:50%;background:#E7EBF1;box-shadow:0 0 0 10px #B98F52,0 0 0 11px #8A6A3B,0 40px 80px rgba(5,10,30,.55);overflow:hidden}
 .tick{position:absolute;inset:0}
 .tick i{position:absolute;left:50%;top:3%;transform:translateX(-50%)}
-.aperture{position:absolute;left:22%;top:15%;width:56%;height:28%;border-radius:999px 999px 0 0;overflow:hidden;background:#142451;box-shadow:inset 0 6px 14px rgba(0,0,0,.45)}
+.aperture{position:absolute;left:26%;top:19%;width:48%;height:24%;overflow:hidden;background:#142451;clip-path:url(#moonphase-window);box-shadow:inset 0 6px 14px rgba(0,0,0,.45)}
 .disc{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;border-radius:50%;animation:spin 48s linear infinite}
-.moon{position:absolute;left:34%;width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 35%,#F7EED8,#D9B97E 70%)}
+.moon{position:absolute;left:37.5%;width:25%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 35%,#F7EED8,#D9B97E 70%)}
 .star{position:absolute;border-radius:50%;background:#E7EBF1;opacity:.8}
-.hump{position:absolute;top:50%;width:50%;height:100%;border-radius:50%;background:#E7EBF1}
 .hand{position:absolute;left:50%;bottom:50%;border-radius:2px;transform-origin:50% 100%;animation-name:spin;animation-timing-function:linear;animation-iteration-count:infinite}
 .pin{position:absolute;left:50%;top:50%;width:3.4%;aspect-ratio:1;border-radius:50%;background:#B98F52;transform:translate(-50%,-50%)}
 .note{margin:64px 0 0;font-size:14px;color:#AAB4CC;text-align:right;padding-bottom:96px}
@@ -127,13 +126,19 @@ footer.foot a{text-underline-offset:4px}
         <div class="dial-wrap">
           <div class="orbit" aria-hidden="true"><i></i></div>
           <div class="dial" id="dial" role="img" aria-label="A Lunette dial showing the current time, with the moonphase disc turning in its window">
+            <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+              <defs>
+                <!-- Two tangent semicircular masks, cut from the upper half of the disc. -->
+                <clipPath id="moonphase-window" clipPathUnits="objectBoundingBox">
+                  <path d="M 0 1 A .5 1 0 0 1 1 1 A .25 .5 0 0 0 .5 1 A .25 .5 0 0 0 0 1 Z"/>
+                </clipPath>
+              </defs>
+            </svg>
             <div class="aperture">
               <div class="disc" id="disc">
-                <div class="moon" style="top:3%"></div>
-                <div class="moon" style="bottom:3%"></div>
+                <div class="moon" style="top:0%"></div>
+                <div class="moon" style="bottom:0%"></div>
               </div>
-              <div class="hump" style="left:-25%"></div>
-              <div class="hump" style="right:-25%"></div>
             </div>
             <div class="serif" style="position:absolute;left:0;right:0;top:60%;text-align:center;font-style:italic;font-weight:400;font-size:clamp(16px,2.2vw,24px);color:#142451">Lunette</div>
             <div style="position:absolute;left:0;right:0;top:67%;text-align:center;font-size:clamp(9px,1vw,11px);letter-spacing:.08em;color:#4C5670">Stamford</div>
