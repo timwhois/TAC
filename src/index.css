@@ -2123,3 +2123,22 @@ html,body { overflow-x:clip; }
 @media (max-width:779px){.nav .nav-message-cta{display:none}}
 
 .company-details { font-size: 13px; line-height: 1.6; margin: 24px 0; }
+
+/* Featured project — editorial case study entry */
+.featured-projects{border-top:1px solid #f2f0eb24}
+.featured-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:2rem}
+.featured-heading h2{font-size:clamp(3rem,7vw,6rem);margin:.6rem 0 0}
+.featured-heading p{max-width:350px;line-height:1.6;color:#f2f0ebb3;margin:0}
+.featured-card{display:grid;grid-template-columns:1.4fr 1fr;border:1px solid #f2f0eb24;overflow:hidden;background:var(--black)}
+.featured-visual{min-width:0;min-height:300px;aspect-ratio:1.4;position:relative;overflow:hidden;background:#142451}
+.featured-visual iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.featured-info{padding:clamp(1.5rem,4vw,4rem);display:flex;flex-direction:column;justify-content:center;gap:1.2rem}
+.featured-info h3{font-size:clamp(3rem,7vw,6rem);margin:0}
+.featured-info p{margin:0;line-height:1.65;color:#f2f0ebb3}
+.featured-tags{font-size:.72rem;letter-spacing:.09em;color:#f2f0eb99}
+.featured-link{font-size:.8rem;font-weight:600;letter-spacing:.1em;color:#74d9a5;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f2f0eb24;padding-top:1rem;margin-top:.5rem}
+.featured-link span{font-size:1.4rem;transition:transform .25s}
+.featured-card:focus-visible{outline:2px solid #74d9a5;outline-offset:5px}
+@media(hover:hover){.featured-card:hover iframe{transform:scale(1.045)}.featured-card:hover .featured-link span{transform:translate(3px,-3px)}}
+@media(max-width:760px){.featured-card{grid-template-columns:1fr}.featured-visual{min-height:0;aspect-ratio:1.15}.featured-heading{gap:.8rem}}
+@media(prefers-reduced-motion:reduce){.featured-card *{transition:none!important}}
