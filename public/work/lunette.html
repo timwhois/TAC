@@ -50,9 +50,9 @@ nav.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-bet
 .dial{position:absolute;inset:0;border-radius:50%;background:#E7EBF1;box-shadow:0 0 0 10px #B98F52,0 0 0 11px #8A6A3B,0 40px 80px rgba(5,10,30,.55);overflow:hidden}
 .tick{position:absolute;inset:0}
 .tick i{position:absolute;left:50%;top:3%;transform:translateX(-50%)}
-.aperture{position:absolute;left:36.5%;top:12%;width:27%;height:20.25%;overflow:hidden;background:var(--sky,#142451);clip-path:url(#moonphase-window);box-shadow:inset 0 6px 14px rgba(0,0,0,.45)}
-.disc{position:absolute;left:-40%;top:6.6666667%;width:180%;aspect-ratio:1;border-radius:50%;animation:spin 48s linear infinite}
-.moon{position:absolute;left:36.1111111%;width:27.7777778%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 35%,var(--moon-highlight,#F7EED8),var(--moon-color,#D9B97E) 70%)}
+.aperture{position:absolute;left:37.5%;top:15.5%;width:25%;height:14.375%;overflow:hidden;background:var(--sky,#142451);clip-path:url(#moonphase-window);box-shadow:inset 0 6px 14px rgba(0,0,0,.45)}
+.disc{position:absolute;left:-25%;top:0;width:150%;aspect-ratio:1;border-radius:50%;animation:spin 48s linear infinite}
+.moon{position:absolute;left:36.6666667%;width:26.6666667%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 35%,var(--moon-highlight,#F7EED8),var(--moon-color,#D9B97E) 70%)}
 .star{position:absolute;border-radius:50%;background:#E7EBF1;opacity:.8}
 .hand{position:absolute;left:50%;bottom:50%;border-radius:2px;transform-origin:50% 100%;animation-name:spin;animation-timing-function:linear;animation-iteration-count:infinite}
 .pin{position:absolute;left:50%;top:50%;width:3.4%;aspect-ratio:1;border-radius:50%;background:#B98F52;transform:translate(-50%,-50%)}
@@ -126,9 +126,9 @@ footer.foot a{text-underline-offset:4px}
           <div class="dial" id="dial" role="img" aria-label="A Lunette dial showing the current time, with the moonphase disc turning in its window">
             <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
               <defs>
-                <!-- Two tangent semicircular masks, each the same diameter as a moon. The disc pivots below the aperture. -->
+                <!-- Two tangent semicircular masks. The shallow arch follows the 3D reference; the moon is 80% of a mask diameter so its full phase fits. -->
                 <clipPath id="moonphase-window" clipPathUnits="objectBoundingBox">
-                  <path d="M 0 1 A .5 1 0 0 1 1 1 A .25 .3333333333 0 0 0 .5 1 A .25 .3333333333 0 0 0 0 1 Z"/>
+                  <path d="M 0 1 A .5 1 0 0 1 1 1 A .25 .4347826087 0 0 0 .5 1 A .25 .4347826087 0 0 0 0 1 Z"/>
                 </clipPath>
               </defs>
             </svg>
