@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script>if(new URLSearchParams(location.search).get('embed')==='dial')document.documentElement.classList.add('dial-embed');</script>
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -88,6 +89,13 @@ footer.foot{max-width:1240px;margin:0 auto;border-top:1px solid #33447A;padding:
 footer.foot a{text-underline-offset:4px}
 @media (max-width:640px){.hero-row{margin-top:48px;gap:48px}.note{text-align:left}.pad{padding-top:88px;padding-bottom:88px}}
 @media (prefers-reduced-motion:reduce){*{animation-play-state:paused!important}html{scroll-behavior:auto}}
+/* Isolated portfolio preview; normal Lunette page is unchanged. */
+html.dial-embed,html.dial-embed body{height:100%;background:#142451;overflow:hidden}
+.dial-embed body>section,.dial-embed .tbar,.dial-embed nav.top,.dial-embed .hero-row>div:first-child,.dial-embed .note,.dial-embed .halo{display:none}
+.dial-embed header.hero,.dial-embed header.hero>.wrap,.dial-embed .hero-row{height:100%;margin:0;padding:0;max-width:none}
+.dial-embed .hero-row{display:grid;place-items:center}
+.dial-embed .hero-row>div:last-child{width:100%}
+.dial-embed .dial-wrap{width:min(76vw,76vh,500px)}
 </style>
 </head>
 <body>
