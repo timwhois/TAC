@@ -23,9 +23,9 @@ a{color:inherit}a:hover{color:#B98F52}
 .serif{font-family:'Bodoni Moda',serif;font-weight:500}
 .wrap{max-width:1240px;margin:0 auto;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
 @keyframes spin{to{transform:rotate(360deg)}}
-/* Circular orbit: the moon centres meet the two mask centres. */
-@keyframes moon-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes moon-round{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+/* Projected orbit: the moon centres meet the two mask centres. */
+@keyframes moon-orbit{from{transform:scaleX(.8064516129) rotate(0deg)}to{transform:scaleX(.8064516129) rotate(360deg)}}
+@keyframes moon-round{from{transform:rotate(0deg) scaleX(1.24)}to{transform:rotate(-360deg) scaleX(1.24)}}
 .btn{display:inline-block;text-decoration:none;border-radius:999px;padding:16px 28px;font-weight:600;font-size:16px;transition:background .25s,color .25s}
 .btn-light{background:#E7EBF1;color:#142451}
 .btn-line{border:1px solid #B98F52;color:#E7EBF1;padding:12px 22px;font-weight:500;font-size:15px}
@@ -54,8 +54,8 @@ nav.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-bet
 .tick{position:absolute;inset:0}
 .tick i{position:absolute;left:50%;top:3%;transform:translateX(-50%)}
 .aperture{position:absolute;left:37.5%;top:18.375%;width:25%;height:11.5%;overflow:hidden;background:var(--sky,#142451);clip-path:url(#moonphase-window);box-shadow:inset 0 6px 14px rgba(0,0,0,.45)}
-.disc{position:absolute;left:5%;top:2.1739130435%;width:90%;aspect-ratio:1;border-radius:50%;animation:moon-orbit 48s linear infinite}
-.moon{position:absolute;left:27.7777777778%;width:44.4444444444%;aspect-ratio:1;border-radius:50%;animation:moon-round 48s linear infinite;background:radial-gradient(circle at 38% 35%,var(--moon-highlight,#F7EED8),var(--moon-color,#D9B97E) 70%)}
+.disc{position:absolute;left:4.5%;top:1.0869565217%;width:91%;aspect-ratio:1;border-radius:50%;animation:moon-orbit 48s linear infinite}
+.moon{position:absolute;left:34.0659340659%;width:31.8681318681%;aspect-ratio:1;border-radius:50%;animation:moon-round 48s linear infinite;background:radial-gradient(circle at 38% 35%,var(--moon-highlight,#F7EED8),var(--moon-color,#D9B97E) 70%)}
 .star{position:absolute;border-radius:50%;background:#E7EBF1;opacity:.8;animation:moon-round 48s linear infinite}
 .hand{position:absolute;left:50%;bottom:50%;border-radius:2px;transform-origin:50% 100%;animation-name:spin;animation-timing-function:linear;animation-iteration-count:infinite}
 .pin{position:absolute;left:50%;top:50%;width:3.4%;aspect-ratio:1;border-radius:50%;background:#B98F52;transform:translate(-50%,-50%)}
@@ -129,7 +129,7 @@ footer.foot a{text-underline-offset:4px}
           <div class="dial" id="dial" role="img" aria-label="A Lunette dial showing the current time, with the moonphase disc turning in its window">
             <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
               <defs>
-                <!-- Two tangent semicircular masks. The shallow arch follows the 3D reference; the moon is 80% of a mask diameter so its full phase fits. -->
+                <!-- Two tangent semicircular masks. The shallow arch follows the 3D reference; the moon is 58% of a mask diameter so its full phase fits. -->
                 <clipPath id="moonphase-window" clipPathUnits="objectBoundingBox">
                   <path d="M 0 1 A .5 1 0 0 1 1 1 A .25 .5434782609 0 0 0 .5 1 A .25 .5434782609 0 0 0 0 1 Z"/>
                 </clipPath>
