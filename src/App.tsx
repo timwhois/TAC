@@ -1,3 +1,4 @@
+import { Reveal } from "./components/Reveal"
 import { Nav } from "./components/Nav"
 import { EditorialCursor } from "./components/EditorialCursor"
 import { Capabilities } from "./sections/Capabilities"
@@ -18,6 +19,16 @@ function App() {
       <main>
         <Hero />
         <PortfolioWall />
+        <section className="section featured-projects" id="featured-projects" aria-labelledby="featured-title">
+          <Reveal><div className="featured-heading">
+            <div><div className="eyebrow">THIRD AXIS CREATIVE // CONCEPTS &amp; PROJECTS</div><h2 className="display" id="featured-title">FEATURED PROJECTS.</h2></div>
+            <p>Ideas brought to life across identity, design, visualisation and digital experiences.</p>
+          </div></Reveal>
+          <Reveal><a href="/work/lunette-case-study" className="featured-card" aria-label="Explore the Lunette project case study">
+            <div className="featured-visual"><iframe src="/work/lunette?embed=dial" title="Animated Lunette moonphase watch" loading="lazy" tabIndex={-1} aria-hidden="true" /></div>
+            <div className="featured-info"><span className="eyebrow">01 // INDEPENDENT CONCEPT</span><h3 className="display">LUNETTE.</h3><p>A watch brand built around the passage of time. From 3D product exploration to a working digital moonphase experience.</p><span className="featured-tags">BRAND IDENTITY / 3D / WEB DESIGN</span><span className="featured-link">EXPLORE THE PROJECT <span aria-hidden="true">↗</span></span></div>
+          </a></Reveal>
+        </section>
         <div className="eyebrow" style={{padding:"22px clamp(20px,5vw,80px) 0",background:"var(--forest, #10271f)"}}>THIRD AXIS ORIGINALS // VENTURES</div>
         <Showcase
           id="shootless"
