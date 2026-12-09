@@ -2209,7 +2209,7 @@ html,body { overflow-x:clip; }
   :root:root #work .selected-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: clamp(10px, 1vw, 18px) !important; }
   :root:root #work .selected-grid > .reveal, :root:root #work .selected-grid > .reveal:has(.selected-wide) { grid-column: auto !important; }
   :root:root #work .selected-card, :root:root #work .selected-wide { grid-template-columns: 1fr !important; grid-template-rows: auto 1fr !important; }
-  :root:root #work .selected-media { min-height: 0 !important; height: clamp(130px, calc(var(--fit) - 2 * var(--fit-pad) - 452px), 380px) !important; }
+  :root:root #work .selected-media { min-height: 0 !important; height: clamp(105px, calc(var(--fit) - 2 * var(--fit-pad) - 452px), 380px) !important; }
   :root:root #work .selected-placeholder strong { font-size: clamp(22px, 2.6vw, 40px) !important; }
   :root:root #work .selected-info { justify-content: flex-start !important; padding: clamp(14px, 2.2vh, 26px) clamp(14px, 1.4vw, 24px) !important; gap: clamp(6px, 1.2vh, 12px) !important; }
   :root:root #work .selected-info h3 { font-size: clamp(22px, min(2.2vw, 4.4vh), 40px) !important; }
