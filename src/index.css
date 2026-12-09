@@ -2220,9 +2220,11 @@ html,body { overflow-x:clip; }
 
   /* Contact. */
   :root:root #contact .contact-heading { font-size: clamp(44px, min(5.6vw, 9vh), 80px) !important; }
+  :root:root #contact { gap: clamp(10px, 1.8vh, 24px) !important; }
+  :root:root #contact .contact-layout { margin-top: clamp(0px, 1.2vh, 20px) !important; }
   :root:root #contact .contact-intro { margin-bottom: clamp(14px, 2.4vh, 32px) !important; }
   :root:root #contact .contact-form { gap: clamp(8px, 1.4vh, 16px) !important; }
-  :root:root #contact .contact-form textarea { height: clamp(52px, calc(var(--fit) - 590px), 140px) !important; min-height: 52px !important; }
+  :root:root #contact .contact-form textarea { height: clamp(52px, calc(var(--fit) - 600px), 140px) !important; min-height: 52px !important; }
   :root:root #contact .contact-form input { height: 44px !important; min-height: 44px !important; }
   :root:root #contact > .eyebrow { margin-bottom: 0 !important; }
 }
