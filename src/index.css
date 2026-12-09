@@ -2142,3 +2142,101 @@ html,body { overflow-x:clip; }
 @media(hover:hover){.featured-card:hover iframe{transform:scale(1.045)}.featured-card:hover .featured-link span{transform:translate(3px,-3px)}}
 @media(max-width:760px){.featured-card{grid-template-columns:1fr}.featured-visual{min-height:0;aspect-ratio:1.15}.featured-heading{gap:.8rem}}
 @media(prefers-reduced-motion:reduce){.featured-card *{transition:none!important}}
+
+/* ─── SCREEN FIT (Dec 2026) ─────────────────────────────────────────────
+   On laptop/desktop, every homepage chapter fills exactly the space under the
+   sticky nav, so one scroll = one section and the magnetic snap lands cleanly.
+   Kept last on purpose; the doubled :root lifts these rules above the older
+   layered id/class overrides. Phones, tablets and very short windows keep
+   their natural scrolling layout. */
+@media (min-width:1025px) and (min-height:600px) {
+  :root { --fit-nav: 114px; --fit: calc(100svh - var(--fit-nav)); --fit-pad: clamp(24px, 5vh, 56px); }
+  html { scroll-padding-top: var(--fit-nav) !important; }
+  :root:root header.nav { height: var(--fit-nav) !important; box-sizing: border-box !important; }
+  :root:root main > section {
+    box-sizing: border-box !important;
+    min-height: var(--fit) !important;
+    scroll-margin-top: var(--fit-nav) !important;
+    scroll-snap-align: start !important;
+    scroll-snap-stop: normal !important;
+  }
+  :root:root main > section:not(#top):not(#portfolio) { display: flex !important; flex-direction: column; justify-content: center; padding-block: var(--fit-pad) !important; }
+  :root:root main > section > a { align-self: flex-start; }
+
+  /* Hero film: exactly one screen. */
+  :root:root #top.axis-film { height: var(--fit) !important; }
+  :root:root #top .axis-film-sticky { height: 100% !important; min-height: 0 !important; padding-top: 0 !important; }
+  :root:root #top .axis-film-panel-one { height: 100% !important; min-height: 0 !important; box-sizing: border-box !important; padding-top: 0 !important; padding-bottom: clamp(48px, 8vh, 80px) !important; justify-content: center !important; }
+  :root:root #top .axis-film-panel-one h1 { font-size: min(98.28px, 10.5vh, 6.6vw) !important; }
+
+  /* Portfolio: heading + one band of images + explore button. */
+  :root:root #portfolio.portfolio-wall { display: flex !important; flex-direction: column; justify-content: center; padding: var(--fit-pad) 0 !important; }
+  :root:root #portfolio .pw-head h2 { font-size: clamp(40px, min(7vw, 9vh), 82px) !important; margin: 8px 0 clamp(12px, 2vh, 24px) !important; }
+  :root:root #portfolio .pw-controls { margin-bottom: clamp(12px, 2vh, 24px) !important; }
+  :root:root #portfolio .pw-group { --pw-running-height: clamp(220px, calc(var(--fit) - 2 * var(--fit-pad) - 265px), 535px) !important; }
+  :root:root #portfolio .pw-foot { margin-top: clamp(12px, 2vh, 24px) !important; }
+  :root:root #portfolio:has(.pw-expanded:not([hidden])) { min-height: 0 !important; scroll-snap-align: none !important; }
+
+  /* Featured projects. */
+  :root:root #featured-projects .featured-heading { margin-bottom: clamp(14px, 2.4vh, 32px) !important; }
+  :root:root #featured-projects .featured-heading h2 { font-size: clamp(44px, min(7vw, 10vh), 96px) !important; }
+  :root:root #featured-projects .featured-visual { aspect-ratio: auto !important; min-height: 0 !important; height: clamp(260px, calc(var(--fit) - 2 * var(--fit-pad) - 150px), 620px) !important; }
+  :root:root #featured-projects .featured-info { padding-block: clamp(18px, 3vh, 48px) !important; gap: clamp(10px, 1.6vh, 19px) !important; }
+  :root:root #featured-projects .featured-info h3 { font-size: clamp(44px, min(6vw, 10vh), 96px) !important; }
+
+  /* Venture showcases (Shootless, OFF SET). */
+  :root:root .showcase .showcase-grid { align-items: center !important; row-gap: clamp(14px, 2.4vh, 32px) !important; }
+  :root:root .showcase .showcase-label { margin-bottom: clamp(12px, 2vh, 28px) !important; }
+  :root:root .showcase .venture-editorial { height: clamp(240px, calc(var(--fit) - 2 * var(--fit-pad) - 140px), 560px) !important; margin: 0 !important; }
+  :root:root .showcase .venture-editorial img { height: 100% !important; width: 100% !important; object-fit: cover !important; }
+  :root:root #shootless .showcase-copy { gap: clamp(8px, 1.6vh, 18px) !important; }
+  :root:root #shootless .showcase-brand-title img { height: clamp(36px, 7vh, 64px) !important; width: auto !important; }
+  :root:root #shootless .shootless-unified-headline { font-size: clamp(28px, min(3.4vw, 5.6vh), 52px) !important; margin: 0 !important; }
+  :root:root #shootless .shootless-unified-problems { font-size: clamp(15px, 2.4vh, 22px) !important; margin: 0 !important; }
+  :root:root #shootless .showcase-detail { font-size: 14px !important; line-height: 1.55 !important; margin: 0 !important; }
+  :root:root #offset .showcase-title { font-size: clamp(56px, min(7vw, 12vh), 120px) !important; }
+
+  /* Services. */
+  :root:root #services .capabilities { align-items: stretch !important; }
+
+  /* Co-operative. */
+  :root:root #cooperative h2 { font-size: clamp(64px, min(10vw, 17vh), 160px) !important; margin: clamp(10px, 2vh, 24px) 0 !important; }
+
+  /* Selected work: one row of four stacked cards. */
+  :root:root #work .selected-heading { margin-bottom: clamp(14px, 2.4vh, 32px) !important; gap: 2rem !important; }
+  :root:root #work .selected-heading h2 { font-size: clamp(40px, min(5vw, 8.4vh), 105.6px) !important; }
+  :root:root #work .selected-intro { gap: 1rem !important; }
+  :root:root #work .selected-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: clamp(10px, 1vw, 18px) !important; }
+  :root:root #work .selected-grid > .reveal, :root:root #work .selected-grid > .reveal:has(.selected-wide) { grid-column: auto !important; }
+  :root:root #work .selected-card, :root:root #work .selected-wide { grid-template-columns: 1fr !important; grid-template-rows: auto 1fr !important; }
+  :root:root #work .selected-media { min-height: 0 !important; height: clamp(130px, calc(var(--fit) - 2 * var(--fit-pad) - 440px), 380px) !important; }
+  :root:root #work .selected-placeholder strong { font-size: clamp(22px, 2.6vw, 40px) !important; }
+  :root:root #work .selected-info { justify-content: flex-start !important; padding: clamp(14px, 2.2vh, 26px) clamp(14px, 1.4vw, 24px) !important; gap: clamp(6px, 1.2vh, 12px) !important; }
+  :root:root #work .selected-info h3 { font-size: clamp(22px, min(2.2vw, 4.4vh), 40px) !important; }
+  :root:root #work .selected-info p { font-size: 13px !important; line-height: 1.5 !important; }
+
+  /* Sample systems. */
+  :root:root #systems img { max-height: calc(var(--fit) - 2 * var(--fit-pad) - 60px) !important; object-fit: cover; }
+
+  /* Contact. */
+  :root:root #contact .contact-heading { font-size: clamp(44px, min(5.6vw, 9vh), 80px) !important; }
+  :root:root #contact .contact-intro { margin-bottom: clamp(14px, 2.4vh, 32px) !important; }
+  :root:root #contact .contact-form { gap: clamp(8px, 1.4vh, 16px) !important; }
+  :root:root #contact .contact-form textarea { height: clamp(52px, calc(var(--fit) - 590px), 140px) !important; min-height: 52px !important; }
+  :root:root #contact .contact-form input { height: 44px !important; min-height: 44px !important; }
+  :root:root #contact > .eyebrow { margin-bottom: 0 !important; }
+}
+/* Short laptop windows (≈1366×657): a little extra compression. */
+@media (min-width:1025px) and (min-height:600px) and (max-height:700px) {
+  :root:root #services .capability p { font-size: 12px !important; line-height: 1.45 !important; }
+  :root:root #services .capability img { max-height: 90px !important; object-fit: cover; }
+  :root:root #work .selected-info p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  :root:root #contact .contact-intro { font-size: 13px !important; }
+  :root:root #contact { gap: 12px !important; }
+  :root:root #contact .contact-layout { margin-top: 0 !important; }
+  :root:root #work .selected-heading h2 { font-size: 7vh !important; }
+  :root:root #work .selected-intro p { font-size: 12.5px !important; line-height: 1.5 !important; }
+  :root:root #work .selected-media { height: 110px !important; }
+  :root:root #contact .contact-form input { height: 40px !important; min-height: 40px !important; }
+  :root:root #contact .contact-form textarea { height: 48px !important; min-height: 48px !important; }
+}

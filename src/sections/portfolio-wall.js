@@ -1,3 +1,35 @@
+// HQ serves the portfolio through its media function. The friendly /api/portfolio/* paths
+// are Vercel rewrites on HQ; if a deploy drops them, fall back to the function directly.
+const ASSET_PATH = /^\/api\/portfolio\/asset\/([^/]+)\/([^/]+)\/(\d+)\.webp$/;
+function viaMediaRoute(url, route, params = {}) {
+  const target = new URL('/api/media', url);
+  target.search = new URLSearchParams({ __hq_portfolio: route, ...params }).toString();
+  return target.href;
+}
+function remapAssets(manifest, base) {
+  for (const item of manifest?.items || []) for (const v of item?.variants || []) {
+    if (typeof v?.url !== 'string') continue;
+    try {
+      const url = new URL(v.url, base);
+      const m = url.pathname.match(ASSET_PATH);
+      if (m) v.url = viaMediaRoute(url, 'asset', { image: m[1], digest: m[2], px: m[3] });
+    } catch { /* Leave malformed URLs for normalise() to drop. */ }
+  }
+  return manifest;
+}
+async function loadManifest(url, signal) {
+  const get = async target => {
+    const r = await fetch(target, { credentials: 'omit', signal: AbortSignal.any([AbortSignal.timeout(8000), signal]) });
+    if (!r.ok) throw new Error('Portfolio unavailable');
+    return r.json();
+  };
+  try { return await get(url); } catch (error) {
+    if (signal.aborted) throw error;
+    const fallback = viaMediaRoute(url, 'manifest');
+    return remapAssets(await get(fallback), fallback);
+  }
+}
+
 export function mountPortfolioWall(root) {
   const lifecycle = new AbortController();
   let resizeObserver, intersectionObserver;
@@ -212,8 +244,7 @@ export function mountPortfolioWall(root) {
   };
 
   setPause();
-  fetch(root.dataset.manifest, { credentials: 'omit', signal: AbortSignal.any([AbortSignal.timeout(8000), lifecycle.signal]) })
-    .then(r => { if (!r.ok) throw new Error('Portfolio unavailable'); return r.json(); })
+  loadManifest(root.dataset.manifest, lifecycle.signal)
     .then(data => {
       items = normalise(data);
       if (lifecycle.signal.aborted || !items.length) return;
