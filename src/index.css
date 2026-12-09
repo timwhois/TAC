@@ -2151,12 +2151,16 @@ html,body { overflow-x:clip; }
    their natural scrolling layout. */
 @media (min-width:1025px) and (min-height:600px) {
   :root { --fit-nav: 114px; --fit: calc(100svh - var(--fit-nav)); --fit-pad: clamp(24px, 5vh, 56px); }
-  html { scroll-padding-top: var(--fit-nav) !important; }
+  /* Fallback when scripts are off: mandatory CSS snap always settles on a section. */
+  html { scroll-snap-type: y mandatory !important; scroll-padding-top: var(--fit-nav) !important; }
+  /* With the directional snap script running, it takes over from CSS snapping. */
+  html.js-section-snap { scroll-snap-type: none !important; }
+  :root:root body footer.footer { scroll-snap-align: end !important; }
   :root:root header.nav { height: var(--fit-nav) !important; box-sizing: border-box !important; }
   :root:root main > section {
     box-sizing: border-box !important;
     min-height: var(--fit) !important;
-    scroll-margin-top: var(--fit-nav) !important;
+    scroll-margin-top: 0 !important; /* the nav offset comes from html scroll-padding-top */
     scroll-snap-align: start !important;
     scroll-snap-stop: normal !important;
   }
@@ -2175,7 +2179,8 @@ html,body { overflow-x:clip; }
   :root:root #portfolio .pw-controls { margin-bottom: clamp(12px, 2vh, 24px) !important; }
   :root:root #portfolio .pw-group { --pw-running-height: clamp(220px, calc(var(--fit) - 2 * var(--fit-pad) - 265px), 535px) !important; }
   :root:root #portfolio .pw-foot { margin-top: clamp(12px, 2vh, 24px) !important; }
-  :root:root #portfolio:has(.pw-expanded:not([hidden])) { min-height: 0 !important; scroll-snap-align: none !important; }
+  /* Expanded portfolio grows past one screen; keeping its snap start lets you scroll freely inside it. */
+  :root:root #portfolio:has(.pw-expanded:not([hidden])) { min-height: 0 !important; }
 
   /* Featured projects. */
   :root:root #featured-projects .featured-heading { margin-bottom: clamp(14px, 2.4vh, 32px) !important; }
