@@ -30,7 +30,7 @@ function App() {
           </a></Reveal>
           <Reveal><a href="/evolution" className="featured-card" style={{marginTop:24}} aria-label="Explore the interactive graphical evolution experiment">
             <div className="featured-visual" style={{background:"#c5ff00",color:"#111",display:"grid",placeItems:"center",minHeight:240,overflow:"hidden"}}><div style={{transform:"rotate(-7deg)",fontFamily:"Bebas Neue, Impact, sans-serif",fontSize:"clamp(42px,7vw,110px)",lineHeight:0.85}}>THINK /<br/>MAKE /<br/>EVOLVE.</div></div>
-            <div className="featured-info"><span className="eyebrow">02 // UNDER CONSTRUCTION · OPEN TO EVERYONE</span><h3 className="display">THE STORY OF GRAPHICAL EVOLUTION.</h3><p>Every interaction changes the composition. An ongoing experiment in curiosity, craft and the ambition to grow together. Unfinished by design.</p><span className="featured-tags">GENERATIVE DESIGN / INTERACTION / CREATIVE EXPERIMENT</span><span className="featured-link">ENTER THE EXPERIMENT ↗</span></div>
+            <div className="featured-info"><span className="eyebrow">02 // UNDER CONSTRUCTION · OPEN TO EVERYONE</span><h3 className="display">THE STORY OF GRAPHICAL EVOLUTION.</h3><p>Born from the philosophy of Third Axis Creative: creativity should never stand still. A living exploration of design, technology and human curiosity, driven by our ambition to grow alongside the brands we collaborate with. Unfinished by design.</p><span className="featured-tags">GENERATIVE DESIGN / INTERACTION / CREATIVE EXPERIMENT</span><span className="featured-link">ENTER THE EXPERIMENT ↗</span></div>
           </a></Reveal>
         </section>
         <Showcase
