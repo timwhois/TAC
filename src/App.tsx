@@ -28,6 +28,10 @@ function App() {
             <div className="featured-visual"><iframe src="/work/lunette?embed=dial" title="Animated Lunette moonphase watch" loading="lazy" tabIndex={-1} aria-hidden="true" /></div>
             <div className="featured-info"><span className="eyebrow">01 // INDEPENDENT CONCEPT</span><h3 className="display">LUNETTE.</h3><p>A watch brand built around the passage of time. From 3D product exploration to a working digital moonphase experience.</p><span className="featured-tags">BRAND IDENTITY / 3D / WEB DESIGN</span><span className="featured-link">EXPLORE THE PROJECT <span aria-hidden="true">↗</span></span></div>
           </a></Reveal>
+          <Reveal><a href="/evolution" className="featured-card" style={{marginTop:24}} aria-label="Explore the interactive graphical evolution experiment">
+            <div className="featured-visual" style={{background:"#c5ff00",color:"#111",display:"grid",placeItems:"center",minHeight:240,overflow:"hidden"}}><div style={{transform:"rotate(-7deg)",fontFamily:"Bebas Neue, Impact, sans-serif",fontSize:"clamp(42px,7vw,110px)",lineHeight:0.85}}>THINK /<br/>MAKE /<br/>EVOLVE.</div></div>
+            <div className="featured-info"><span className="eyebrow">02 // UNDER CONSTRUCTION · OPEN TO EVERYONE</span><h3 className="display">THE STORY OF GRAPHICAL EVOLUTION.</h3><p>Every interaction changes the composition. An ongoing experiment in curiosity, craft and the ambition to grow together. Unfinished by design.</p><span className="featured-tags">GENERATIVE DESIGN / INTERACTION / CREATIVE EXPERIMENT</span><span className="featured-link">ENTER THE EXPERIMENT ↗</span></div>
+          </a></Reveal>
         </section>
         <Showcase
           id="shootless"
