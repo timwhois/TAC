@@ -18,15 +18,19 @@ function remapAssets(manifest, base) {
   return manifest;
 }
 async function loadManifest(url, signal) {
-  const get = async target => {
-    const r = await fetch(target, { credentials: 'omit', signal: AbortSignal.any([AbortSignal.timeout(8000), signal]) });
-    if (!r.ok) throw new Error('Portfolio unavailable');
-    return r.json();
-  };
-  try { return await get(url); } catch (error) {
-    if (signal.aborted) throw error;
-    const fallback = viaMediaRoute(url, 'manifest');
-    return remapAssets(await get(fallback), fallback);
+  const target=new URL(url);target.searchParams.set('site','ta');
+  const key='hq-portfolio-ta-v2';
+  try {
+    const response=await fetch(target,{credentials:'omit',cache:'no-store',signal:AbortSignal.any([AbortSignal.timeout(12000),signal])});
+    if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw Error('Portfolio unavailable');
+    const manifest=await response.json();
+    if(manifest?.version!==1||!Array.isArray(manifest.items))throw Error('Invalid portfolio manifest');
+    try{localStorage.setItem(key,JSON.stringify(manifest));}catch{}
+    return manifest;
+  }catch(error){
+    if(signal.aborted)throw error;
+    try{const previous=JSON.parse(localStorage.getItem(key));if(previous?.version===1&&Array.isArray(previous.items))return previous;}catch{}
+    throw error;
   }
 }
 
@@ -40,8 +44,8 @@ export function mountPortfolioWall(root) {
   const toggle = q('.pw-toggle'), pause = q('.pw-pause'), category = q('.pw-category');
   const dialog = q('.pw-viewer'), viewerImage = q('.pw-viewer-image');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const kinds = { photography: 'Photography', ai: 'AI production' };
-  const preferred = root.dataset.brand === 'shootless' ? 'ai' : 'photography';
+  const kinds = { photography: 'Photography', ai: 'Creative production', creative: 'Creative production', manual: 'Creative production' };
+
   let items = [], shown = [], filter = 'all', expanded = false, paused = motion.matches;
   let hover = false, touch = false, last = 0, pos = 0, loopWidth = 0;
   let viewing = -1, opener = null, frame = 0, resumeAfter = 0;
@@ -68,7 +72,7 @@ export function mountPortfolioWall(root) {
           largest.width / largest.height <= .87 ? 'tall' : 'square',
         variants
       }];
-    }).sort((a, b) => Number(b.kind === preferred) - Number(a.kind === preferred));
+    });
   }
 
   function setImage(img, item, viewer = false) {
@@ -98,7 +102,7 @@ export function mountPortfolioWall(root) {
     setImage(img, item);
     if (duplicate) img.alt = '';
     const caption = document.createElement('figcaption');
-    caption.textContent = [kinds[item.kind], item.category].filter(Boolean).join(' / ');
+    caption.textContent = item.category || 'Selected work';
     if (item.featured) f.classList.add('pw-featured');
     btn.append(img);
     listen(btn, 'click', () => openViewer(index, btn, duplicate));
@@ -115,7 +119,7 @@ export function mountPortfolioWall(root) {
     viewing = (index + shown.length) % shown.length;
     const item = shown[viewing];
     setImage(viewerImage, item, true);
-    q('.pw-viewer-caption').textContent = [item.title || item.alt, kinds[item.kind], item.category].filter(Boolean).join(' / ');
+    q('.pw-viewer-caption').textContent = [item.title || item.alt, item.category].filter(Boolean).join(' / ');
     q('.pw-prev').disabled = q('.pw-next').disabled = shown.length < 2;
   }
   listen(q('.pw-close'), 'click', () => dialog.close());
