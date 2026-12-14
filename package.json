@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/prepare-sample-image.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node prerender.mjs && node scripts/build-shared-nav.mjs",
+    "build": "node scripts/prepare-sample-image.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node prerender.mjs && node scripts/build-shared-nav.mjs && node scripts/seo/build.mjs",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seo:stamp": "node scripts/seo/stamp.mjs",
+    "seo:check": "node scripts/seo/build.mjs",
+    "indexnow": "node scripts/seo/indexnow.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -23,6 +26,8 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
+    "fast-xml-parser": "^5.12.1",
+    "node-html-parser": "^7.1.0",
     "oxlint": "^1.81.0",
     "typescript": "~6.0.2",
     "vite": "^8.3.0"

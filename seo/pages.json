@@ -1,0 +1,18 @@
+{
+  "$comment": "Indexable non-project pages included in /sitemap.xml. `sources` are hashed to detect content changes for <lastmod>; run `npm run seo:stamp` after editing a page. Featured projects come from src/featured-projects.json.",
+  "origin": "https://www.thirdaxis.co.uk",
+  "pages": [
+    { "path": "/", "built": "index.html", "sources": ["src/App.tsx", "src/sections", "src/components", "src/featured-projects.json", "src/services.json", "index.html"] },
+    { "path": "/production-management", "built": "production-management.html", "sources": ["public/production-management.html"] },
+    { "path": "/ai-workflow-automation", "built": "ai-workflow-automation.html", "sources": ["public/ai-workflow-automation.html"] },
+    { "path": "/fashion-photography", "built": "fashion-photography.html", "sources": ["public/fashion-photography.html"] },
+    { "path": "/3d-product-rendering", "built": "3d-product-rendering.html", "sources": ["public/3d-product-rendering.html"] },
+    { "path": "/sample-management-system", "built": "sample-management-system.html", "sources": ["public/sample-management-system.html"] },
+    { "path": "/retouching", "built": "retouching.html", "sources": ["public/retouching.html"] },
+    { "path": "/creative-cooperative", "built": "creative-cooperative.html", "sources": ["public/creative-cooperative.html"] },
+    { "path": "/values", "built": "values.html", "sources": ["public/values.html"] },
+    { "path": "/work", "built": "work.html", "sources": ["public/work.html"] },
+    { "path": "/about", "built": "about.html", "sources": ["public/about.html"] },
+    { "path": "/social", "built": "social/index.html", "sources": ["public/social/index.html"] }
+  ]
+}

@@ -9,6 +9,23 @@ import { SampleSystems } from "./sections/SampleSystems"
 import { SelectedWork } from "./sections/SelectedWork"
 import { Showcase } from "./sections/Showcase"
 import SERVICES from "./services.json"
+import FEATURED from "./featured-projects.json"
+import type { CSSProperties, JSX } from "react"
+
+// Featured project cards. Which projects appear, and in what order, comes from
+// src/featured-projects.json (the same registry that drives the sitemap and SEO checks).
+const FEATURED_CARDS: Record<string, (style?: CSSProperties) => JSX.Element> = {
+  "lunette": style => <a href="/work/lunette-case-study" className="featured-card" style={style} aria-label="Explore the Lunette project case study">
+            <div className="featured-visual"><iframe src="/work/lunette?embed=dial" title="Animated Lunette moonphase watch" loading="lazy" tabIndex={-1} aria-hidden="true" /></div>
+            <div className="featured-info"><span className="eyebrow">01 // INDEPENDENT CONCEPT</span><h3 className="display">LUNETTE.</h3><p>A watch brand built around the passage of time. From 3D product exploration to a working digital moonphase experience.</p><span className="featured-tags">BRAND IDENTITY / 3D / WEB DESIGN</span><span className="featured-link">EXPLORE THE PROJECT <span aria-hidden="true">↗</span></span></div>
+          </a>,
+  "graphical-evolution": style => <a href="/evolution" className="featured-card" style={style} aria-label="Explore the interactive graphical evolution experiment">
+            <div className="featured-visual" style={{background:"#c5ff00",color:"#111",display:"grid",placeItems:"center",minHeight:240,overflow:"hidden"}}><div style={{transform:"rotate(-7deg)",fontFamily:"Bebas Neue, Impact, sans-serif",fontSize:"clamp(42px,7vw,110px)",lineHeight:0.85}}>THINK /<br/>MAKE /<br/>EVOLVE.</div></div>
+            <div className="featured-info"><span className="eyebrow">02 // UNDER CONSTRUCTION · OPEN TO EVERYONE</span><h3 className="display">THE STORY OF GRAPHICAL EVOLUTION.</h3><p>Born from the philosophy of Third Axis Creative: creativity should never stand still. A living exploration of design, technology and human curiosity, driven by our ambition to grow alongside the brands we collaborate with. Unfinished by design.</p><span className="featured-tags">GENERATIVE DESIGN / INTERACTION / CREATIVE EXPERIMENT</span><span className="featured-link">ENTER THE EXPERIMENT ↗</span></div>
+          </a>,
+}
+const PUBLISHED = FEATURED.projects.filter(p => p.status === "published").map(p => p.slug)
+for (const slug of PUBLISHED) if (!FEATURED_CARDS[slug]) throw new Error(`No homepage card for featured project "${slug}"`)
 
 function App() {
   return (
@@ -24,14 +41,7 @@ function App() {
             <div><div className="eyebrow">THIRD AXIS CREATIVE // CONCEPTS &amp; PROJECTS</div><h2 className="display" id="featured-title">FEATURED PROJECTS.</h2></div>
             <p>Ideas brought to life across identity, design, visualisation and digital experiences.</p>
           </div></Reveal>
-          <Reveal><a href="/work/lunette-case-study" className="featured-card" aria-label="Explore the Lunette project case study">
-            <div className="featured-visual"><iframe src="/work/lunette?embed=dial" title="Animated Lunette moonphase watch" loading="lazy" tabIndex={-1} aria-hidden="true" /></div>
-            <div className="featured-info"><span className="eyebrow">01 // INDEPENDENT CONCEPT</span><h3 className="display">LUNETTE.</h3><p>A watch brand built around the passage of time. From 3D product exploration to a working digital moonphase experience.</p><span className="featured-tags">BRAND IDENTITY / 3D / WEB DESIGN</span><span className="featured-link">EXPLORE THE PROJECT <span aria-hidden="true">↗</span></span></div>
-          </a></Reveal>
-          <Reveal><a href="/evolution" className="featured-card" style={{marginTop:24}} aria-label="Explore the interactive graphical evolution experiment">
-            <div className="featured-visual" style={{background:"#c5ff00",color:"#111",display:"grid",placeItems:"center",minHeight:240,overflow:"hidden"}}><div style={{transform:"rotate(-7deg)",fontFamily:"Bebas Neue, Impact, sans-serif",fontSize:"clamp(42px,7vw,110px)",lineHeight:0.85}}>THINK /<br/>MAKE /<br/>EVOLVE.</div></div>
-            <div className="featured-info"><span className="eyebrow">02 // UNDER CONSTRUCTION · OPEN TO EVERYONE</span><h3 className="display">THE STORY OF GRAPHICAL EVOLUTION.</h3><p>Born from the philosophy of Third Axis Creative: creativity should never stand still. A living exploration of design, technology and human curiosity, driven by our ambition to grow alongside the brands we collaborate with. Unfinished by design.</p><span className="featured-tags">GENERATIVE DESIGN / INTERACTION / CREATIVE EXPERIMENT</span><span className="featured-link">ENTER THE EXPERIMENT ↗</span></div>
-          </a></Reveal>
+          {PUBLISHED.map((slug, i) => <Reveal key={slug}>{FEATURED_CARDS[slug](i ? {marginTop:24} : undefined)}</Reveal>)}
         </section>
         <Showcase
           id="shootless"

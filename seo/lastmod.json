@@ -1,0 +1,62 @@
+{
+  "/": {
+    "lastmod": "2026-12-14",
+    "hash": "75ed1b5b7b8c95365be4c6eabbdfe8439173ae90a8a96d0a9344170755657699"
+  },
+  "/production-management": {
+    "lastmod": "2026-12-03",
+    "hash": "43249301748c7d6bde9b15867a44953eaa05d43cb01741581f57fe13a71d7bbc"
+  },
+  "/ai-workflow-automation": {
+    "lastmod": "2026-12-03",
+    "hash": "0772063277403a5d4aab7fa7a91d15ce5bf06ecd8bbef51e4b6762ca4958c9b2"
+  },
+  "/fashion-photography": {
+    "lastmod": "2026-12-03",
+    "hash": "7d39f7fb1f86f66ef77e02de050c6011e013a081f11ca7561c9581217ebaf627"
+  },
+  "/3d-product-rendering": {
+    "lastmod": "2026-12-14",
+    "hash": "cf47a85b8eb5751254630339ebbd5f15bae5a213b3146cdbda7b864058ed86d0"
+  },
+  "/sample-management-system": {
+    "lastmod": "2026-12-03",
+    "hash": "a385b0bf4a560a7e47328ea31ef60211598fb1b7fc48203940b4669710bc8441"
+  },
+  "/retouching": {
+    "lastmod": "2026-12-03",
+    "hash": "bb98c40b6b0f0dc54893cfd1a99f066290719408259cfea379264a05a18f03d7"
+  },
+  "/creative-cooperative": {
+    "lastmod": "2026-12-03",
+    "hash": "e79b4f129f042719fa0f9aa588a27fe71e91c0a9b21b56c0de5f6a6788352593"
+  },
+  "/values": {
+    "lastmod": "2026-12-14",
+    "hash": "ec711204c048e9c961fccc9e73feac40e2aa762ee843f2a53182863a32b78d2b"
+  },
+  "/work": {
+    "lastmod": "2026-12-14",
+    "hash": "34fb962e6a3df48d13ca268fb8053e4a0795202a7fe7f256f2dee2e8606a20e4"
+  },
+  "/about": {
+    "lastmod": "2026-12-03",
+    "hash": "d1861473d4e2bf153a6e6d5f62bde22f7a8dadc39302e509a02f80b14e51ad2b"
+  },
+  "/social": {
+    "lastmod": "2026-12-02",
+    "hash": "9350625e49db4b6f1d27db958dfa29dadd79e700c244f3d40aa94c0119def2e6"
+  },
+  "/work/lunette-case-study": {
+    "lastmod": "2026-12-14",
+    "hash": "41ff483ea7d77f89e2d22d736ad719cb75a9f1793c559f7e1d84ab0b74f9b928"
+  },
+  "/work/lunette": {
+    "lastmod": "2026-12-14",
+    "hash": "379aa2f20daad7190e1f6e409bb9ffd42dd6ed78d1130eee125b67b329043ca5"
+  },
+  "/evolution": {
+    "lastmod": "2026-12-14",
+    "hash": "79bbd0df5f751eaef182d89660e753b07b2e37f3db638a628be776268c945ff2"
+  }
+}
