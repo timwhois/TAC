@@ -4,6 +4,7 @@ const ITEMS = [
   {
     index: "01",
     image: "/portfolio/third-axis-02.webp",
+    alt: "Production crew setting up lights and camera on a working photographic studio set",
     label: "I NEED HELP RUNNING MY PRODUCTION",
     href: "/production-management",
     linkText: "Production management",
@@ -12,6 +13,7 @@ const ITEMS = [
   {
     index: "02",
     image: "/portfolio/third-axis-10.webp",
+    alt: "Studio coordinator using a sample tracking screen with rails of garments and a shoot in the background",
     label: "I WANT TO IMPROVE MY STUDIO WORKFLOW",
     href: "/ai-workflow-automation",
     linkText: "AI & workflow automation",
@@ -20,6 +22,7 @@ const ITEMS = [
   {
     index: "03",
     image: "/portfolio/third-axis-08.webp",
+    alt: "Model in a long grey wool coat photographed in a concrete architectural stairwell",
     label: "I NEED CREATIVE CONTENT",
     href: "/fashion-photography",
     linkText: "Fashion & product photography",
@@ -28,6 +31,7 @@ const ITEMS = [
   {
     index: "04",
     image: "/portfolio/third-axis-13.webp",
+    alt: "Brushed-metal cylindrical product rendered on a dark studio floor with softbox lighting",
     label: "I NEED MY IMAGES FINISHED",
     href: "/retouching",
     linkText: "Retouching & post-production",
@@ -36,6 +40,7 @@ const ITEMS = [
   {
     index: "05",
     image: "/set-design-concept-reality.jpg",
+    alt: "Studio set transitioning from physical build to dimensioned 3D blueprint",
     label: "I WANT TO EXPLORE NEW PRODUCTION METHODS",
     href: "/3d-product-rendering",
     linkText: "3D & CGI rendering",
@@ -51,7 +56,7 @@ export function Capabilities() {
         <div className="capabilities">
           {ITEMS.map((item) => (
             <div className="capability" key={item.index}>
-              <div className="capability-image"><img src={item.image} alt="" loading="lazy" /></div><div className="capability-index">{item.index}</div>
+              <div className="capability-image"><img src={item.image} alt={item.alt} loading="lazy" /></div><div className="capability-index">{item.index}</div>
               <h3 className="capability-label">{item.label}</h3>
               <p>{item.copy}</p>
               <a className="capability-link" href={item.href}>

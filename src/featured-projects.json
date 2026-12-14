@@ -1,0 +1,31 @@
+{
+  "$comment": "Single source of truth for Featured Projects. Publish: set status to \"published\". Unpublish: set status to \"draft\" (the pages are then removed from the build, the sitemap and the homepage). After editing a project page run `npm run seo:stamp` so its sitemap lastmod is recorded. `npm run build` validates every published project and fails on SEO errors.",
+  "projects": [
+    {
+      "slug": "lunette",
+      "status": "published",
+      "path": "/work/lunette-case-study",
+      "files": ["public/work/lunette-case-study.html"],
+      "relatedPages": [
+        { "path": "/work/lunette", "files": ["public/work/lunette.html"] }
+      ],
+      "name": "Lunette",
+      "description": "An independent concept for a moonphase watch brand by Third Axis Creative: identity, brand guidelines, 3D product exploration, product animation, retail visualisation and a working website.",
+      "dateCreated": "2026-12-06",
+      "keywords": ["brand identity", "3D product rendering", "product animation", "retail visualisation", "web design"],
+      "crossLinks": ["/3d-product-rendering"]
+    },
+    {
+      "slug": "graphical-evolution",
+      "status": "published",
+      "path": "/evolution",
+      "files": ["public/evolution.html"],
+      "relatedPages": [],
+      "name": "The Story of Graphical Evolution",
+      "description": "An interactive, ever-evolving creative manifesto by Third Axis Creative exploring typography, generative composition, technology and human interaction.",
+      "dateCreated": "2026-12-11",
+      "keywords": ["generative design", "interaction design", "typography", "creative experiment"],
+      "crossLinks": ["/values"]
+    }
+  ]
+}

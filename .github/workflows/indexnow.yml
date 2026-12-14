@@ -1,0 +1,56 @@
+name: IndexNow
+
+# Notifies IndexNow (Bing, Yandex, Naver, Seznam, Yep) about sitemap URLs that were added,
+# updated or removed. Runs after each successful Vercel production deployment, once a day as a
+# safety net, or manually. Google does not support IndexNow; it reads /sitemap.xml instead.
+on:
+  deployment_status:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every sitemap URL
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' &&
+       startsWith(github.event.deployment.environment, 'Production'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/seo/indexnow.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore last submitted sitemap
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-sitemap-${{ github.run_id }}
+          restore-keys: indexnow-sitemap-
+      - name: Wait for the deployment to be served
+        if: github.event_name == 'deployment_status'
+        run: sleep 30
+      - name: Submit changed URLs
+        run: node scripts/seo/indexnow.mjs --snapshot .indexnow/sitemap.json ${{ inputs.all && '--all' || '' }}
+      - name: Save submitted sitemap
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-sitemap-${{ github.run_id }}
