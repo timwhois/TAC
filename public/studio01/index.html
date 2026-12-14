@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>STUDIO 01 // Between Takes — Third Axis Creative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ground:#0A0A0C;--ink:#F4F4F1;--muted:#8a8a86;--ta:#2FA976}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--ground);color:var(--ink);overflow:hidden}
+  #stage{position:fixed;inset:0}
+  /* full bleed: fills the screen, crops instead of letterboxing */
+  #frame{position:absolute;inset:0;background:#000;overflow:hidden}
+  #frame canvas,#fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #fallback{object-fit:cover;object-position:58% 50%;opacity:1;transition:opacity .6s ease}
+  .ui{background:linear-gradient(to top,rgba(10,10,12,.7),rgba(10,10,12,0))}
+  @media (max-width:600px){.ui span:nth-child(2){display:none}}
+  #fallback.hidden{opacity:0}
+  .ui{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;
+      padding:14px 20px;font:400 11px/1.4 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+      pointer-events:none}
+  .ui b{color:var(--ink);font-weight:700}
+  .ui .dev{color:var(--ta)}
+  .ui button{pointer-events:auto;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);
+      background:transparent;border:1px solid #333;padding:6px 10px;cursor:pointer}
+  .ui button[aria-pressed="true"]{border-color:var(--ta);color:var(--ta)}
+  #status{position:fixed;top:14px;left:20px;font:400 11px 'Space Mono',monospace;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="stage"><div id="frame">
+  <img id="fallback" src="/studio01/studio01_hero.png" alt="Service corridor outside a photographic studio. A fire door stands half open; warm light from the set spills across the threshold.">
+</div></div>
+<div id="status">Loading set…</div>
+<div class="ui">
+  <span><b>Studio 01</b> <span class="dev">//</span> Between takes</span>
+  <span>Lean to look behind the door</span>
+  <button id="cam" aria-pressed="false" title="Use your webcam to lean with your head">Head tracking: off</button>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+// ---- Scene constants (match the Blender hero camera) ----------------------
+// Blender: camera at (-0.25, 2.0, 1.6), looking +Y, 24 mm on a 36 mm sensor, shift_y -0.07.
+// glTF is Y-up: Blender (x, y, z) -> three (x, z, -y).
+const EYE = new THREE.Vector3(-0.25, 1.6, -2.0);
+const LENS_MM = 24, SENSOR_W = 36, ASPECT = 16 / 9;
+const SHIFT_Y = -0.07;               // Blender lens shift, fraction of sensor width
+const LEAN_MAX = 0.15;               // metres either side, same as the greybox test
+const SMOOTH = 0.08;                 // per-frame easing toward the target lean
+const MODEL = '/studio01/studio01.glb';
+
+const frame = document.getElementById('frame');
+const fallback = document.getElementById('fallback');
+const statusEl = document.getElementById('status');
+let heroMissing = false;
+fallback.addEventListener('error', () => { heroMissing = true; fallback.style.display = 'none'; });
+if (fallback.complete && fallback.naturalWidth === 0) { heroMissing = true; fallback.style.display = 'none'; }
+
+function webglOK(){ try{ const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+if (!webglOK()) { statusEl.textContent = 'Showing still (WebGL unavailable)'; throw new Error('no webgl'); }
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;   // lighting is baked (already tone-mapped in Blender)
+frame.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+
+const hfov = 2 * Math.atan((SENSOR_W / 2) / LENS_MM);
+const vfovHero = 2 * Math.atan(Math.tan(hfov / 2) / ASPECT);
+const camera = new THREE.PerspectiveCamera(THREE.MathUtils.radToDeg(vfovHero), ASPECT, 0.05, 60);
+camera.position.copy(EYE);
+camera.lookAt(EYE.x, EYE.y, EYE.z - 1);   // straight down the corridor; never swings
+
+// Where the doorway sits in the hero frame (NDC x), so tall screens can pan toward it
+const DOOR = new THREE.Vector3(0.25, 1.05, -8.0);
+const DOOR_NDC_X = ((DOOR.x - EYE.x) / (EYE.z - DOOR.z)) / Math.tan(hfov / 2);
+
+// Full-bleed "cover" framing + off-axis lens shift (translation only, verticals stay straight)
+function resize(){
+  const r = frame.getBoundingClientRect();
+  const a = r.width / r.height;
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = a;
+  // wider than 16:9: keep the hero's horizontal view; narrower: keep its vertical view
+  const vfov = a >= ASPECT ? 2 * Math.atan(Math.tan(hfov / 2) / a) : vfovHero;
+  camera.fov = THREE.MathUtils.radToDeg(vfov);
+  camera.updateProjectionMatrix();
+  const scaleY = Math.tan(vfovHero / 2) / Math.tan(vfov / 2);
+  camera.projectionMatrix.elements[9] += 2 * SHIFT_Y * ASPECT * scaleY;
+  if (a < ASPECT) {
+    // the hero frame is wider than the screen: slide the crop toward the doorway, never past the hero edges
+    const visibleHalf = a / ASPECT;                       // fraction of hero width on screen
+    const want = DOOR_NDC_X * 0.75;                       // hero-NDC offset to centre on (mostly) the door
+    const maxPan = 1 - visibleHalf;
+    const pan = THREE.MathUtils.clamp(want, -maxPan, maxPan);
+    camera.projectionMatrix.elements[8] += pan / visibleHalf;   // +m02 moves the image left, bringing the door in
+  }
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+}
+addEventListener('resize', resize);
+
+// ---- Load the baked set ---------------------------------------------------
+new GLTFLoader().load(MODEL, (gltf) => {
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const src = Array.isArray(o.material) ? o.material : [o.material];
+    const out = src.map((m) => {
+      const map = m.emissiveMap || m.map || null;
+      if (map) map.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.MeshBasicMaterial({ map, color: map ? 0xffffff : (m.color || 0x111111),
+        transparent: m.transparent, opacity: m.opacity ?? 1, side: THREE.DoubleSide });
+    });
+    o.material = Array.isArray(o.material) ? out : out[0];
+  });
+  scene.add(gltf.scene);
+  resize();
+  statusEl.textContent = '';
+  requestAnimationFrame(() => fallback.classList.add('hidden'));
+}, undefined, (err) => {
+  console.error(err);
+  statusEl.textContent = heroMissing
+    ? 'Missing files: studio01.glb and studio01_hero.png have not been uploaded to /studio01 yet'
+    : 'Showing still (set failed to load)';
+  renderer.domElement.remove();
+});
+
+// ---- Lean input: mouse/touch first, optional webcam -----------------------
+let target = 0, lean = 0, tracking = false;
+function setFromPointer(clientX){
+  const r = frame.getBoundingClientRect();
+  const n = THREE.MathUtils.clamp((clientX - r.left) / r.width * 2 - 1, -1, 1);
+  if (!tracking) target = n * LEAN_MAX;
+}
+addEventListener('pointermove', (e) => setFromPointer(e.clientX));
+addEventListener('touchmove', (e) => setFromPointer(e.touches[0].clientX), { passive: true });
+addEventListener('pointerleave', () => { if (!tracking) target = 0; });
+
+const camBtn = document.getElementById('cam');
+let landmarker = null, video = null, lastVideoTime = -1;
+camBtn.addEventListener('click', async () => {
+  if (tracking) { stopTracking(); return; }
+  try {
+    camBtn.textContent = 'Head tracking: starting…';
+    const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+    const fileset = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+    landmarker = await vision.FaceLandmarker.createFromOptions(fileset, {
+      baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task' },
+      runningMode: 'VIDEO', numFaces: 1 });
+    video = document.createElement('video');
+    video.playsInline = true; video.muted = true;
+    video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240, facingMode: 'user' } });
+    await video.play();
+    tracking = true;
+    camBtn.setAttribute('aria-pressed', 'true'); camBtn.textContent = 'Head tracking: on';
+  } catch (e) {
+    console.warn(e); stopTracking(); camBtn.textContent = 'Head tracking: unavailable';
+  }
+});
+function stopTracking(){
+  tracking = false;
+  if (video && video.srcObject) video.srcObject.getTracks().forEach(t => t.stop());
+  camBtn.setAttribute('aria-pressed', 'false'); camBtn.textContent = 'Head tracking: off';
+}
+function readHead(){
+  if (!tracking || !landmarker || video.currentTime === lastVideoTime) return;
+  lastVideoTime = video.currentTime;
+  const res = landmarker.detectForVideo(video, performance.now());
+  const lm = res.faceLandmarks && res.faceLandmarks[0];
+  if (!lm) return;
+  // nose tip x in [0,1]; webcam is mirrored, so moving your head right = lean right
+  const n = THREE.MathUtils.clamp((0.5 - lm[1].x) * 3.0, -1, 1);
+  target = n * LEAN_MAX;
+}
+
+// ---- Loop: translate only, never rotate -----------------------------------
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){
+  readHead();
+  lean += (target - lean) * (reduce ? 0.02 : SMOOTH);
+  camera.position.set(EYE.x + lean, EYE.y, EYE.z);
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+resize();
+tick();
+</script>
+</body>
+</html>
