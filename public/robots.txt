@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /studio01
 
 Sitemap: https://www.thirdaxis.co.uk/sitemap.xml
