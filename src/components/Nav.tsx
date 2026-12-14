@@ -35,8 +35,8 @@ export function Nav() {
         </a>
         <nav className="nav-links-desktop">
           {LINKS.map((l) => (
-            <a className="nav-link" href={l.href} key={l.href}>
-              {l.label}
+            <a className={`nav-link${l.href === "/#shootless" ? " nav-shootless" : ""}`} href={l.href} key={l.href}>
+              {l.label}{l.href === "/#shootless" && <span className="nav-shootless-dot" aria-hidden="true" />}
             </a>
           ))}
         </nav>
@@ -59,13 +59,13 @@ export function Nav() {
       <div className={`nav-overlay ${open ? "open" : ""}`}>
         {LINKS.map((l, i) => (
           <a
-            className="nav-overlay-link"
+            className={`nav-overlay-link${l.href === "/#shootless" ? " nav-shootless" : ""}`}
             href={l.href}
             key={l.href}
             style={{ transitionDelay: `${i * 0.05}s` }}
             onClick={() => setOpen(false)}
           >
-            {l.label}
+            {l.label}{l.href === "/#shootless" && <span className="nav-shootless-dot" aria-hidden="true" />}
           </a>
         ))}
         <a className="nav-overlay-link" href="/book" onClick={() => setOpen(false)}>BOOK A CALL ↗</a>
