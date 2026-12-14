@@ -24,13 +24,17 @@ function App() {
             <div><div className="eyebrow">THIRD AXIS CREATIVE // CONCEPTS &amp; PROJECTS</div><h2 className="display" id="featured-title">FEATURED PROJECTS.</h2></div>
             <p>Ideas brought to life across identity, design, visualisation and digital experiences.</p>
           </div></Reveal>
-          <Reveal><a href="/work/lunette-case-study" className="featured-card" aria-label="Explore the Lunette project case study">
+          <Reveal><a id="offset" href="/work/offset-case-study" className="featured-card" aria-label="Explore the Off Set live apparel brand case study">
+            <div className="featured-visual" style={{background:"#0A0A0C"}}><img src="/portfolio/the-rail-editorial.webp" alt="Off Set original graphic clothing on a studio garment rail" loading="lazy" decoding="async" style={{display:"block",width:"100%",height:"100%",objectFit:"cover",position:"absolute",inset:0}} /></div>
+            <div className="featured-info"><span className="eyebrow" style={{color:"#5B8CFF"}}>01 // LIVE OWN BRAND</span><h3 className="display">OFF SET <span style={{color:"#5B8CFF"}}>≠</span></h3><p>Different by design. An independent graphic apparel brand for the people behind the image, developed from the initial identity through to a live ecommerce store.</p><span className="featured-tags">BRAND STRATEGY / GRAPHIC DESIGN / ART DIRECTION / ECOMMERCE</span><span className="featured-link" style={{color:"#5B8CFF"}}>EXPLORE THE PROJECT <span aria-hidden="true">↗</span></span></div>
+          </a></Reveal>
+          <Reveal><a href="/work/lunette-case-study" className="featured-card" style={{marginTop:24}} aria-label="Explore the Lunette project case study">
             <div className="featured-visual"><iframe src="/work/lunette?embed=dial" title="Animated Lunette moonphase watch" loading="lazy" tabIndex={-1} aria-hidden="true" /></div>
-            <div className="featured-info"><span className="eyebrow">01 // INDEPENDENT CONCEPT</span><h3 className="display">LUNETTE.</h3><p>A watch brand built around the passage of time. From 3D product exploration to a working digital moonphase experience.</p><span className="featured-tags">BRAND IDENTITY / 3D / WEB DESIGN</span><span className="featured-link">EXPLORE THE PROJECT <span aria-hidden="true">↗</span></span></div>
+            <div className="featured-info"><span className="eyebrow">02 // INDEPENDENT CONCEPT</span><h3 className="display">LUNETTE.</h3><p>A watch brand built around the passage of time. From 3D product exploration to a working digital moonphase experience.</p><span className="featured-tags">BRAND IDENTITY / 3D / WEB DESIGN</span><span className="featured-link">EXPLORE THE PROJECT <span aria-hidden="true">↗</span></span></div>
           </a></Reveal>
           <Reveal><a href="/evolution" className="featured-card" style={{marginTop:24}} aria-label="Explore the interactive graphical evolution experiment">
             <div className="featured-visual" style={{background:"#c5ff00",color:"#111",display:"grid",placeItems:"center",minHeight:240,overflow:"hidden"}}><div style={{transform:"rotate(-7deg)",fontFamily:"Bebas Neue, Impact, sans-serif",fontSize:"clamp(42px,7vw,110px)",lineHeight:0.85}}>THINK /<br/>MAKE /<br/>EVOLVE.</div></div>
-            <div className="featured-info"><span className="eyebrow">02 // UNDER CONSTRUCTION · OPEN TO EVERYONE</span><h3 className="display">THE STORY OF GRAPHICAL EVOLUTION.</h3><p>Born from the philosophy of Third Axis Creative: creativity should never stand still. A living exploration of design, technology and human curiosity, driven by our ambition to grow alongside the brands we collaborate with. Unfinished by design.</p><span className="featured-tags">GENERATIVE DESIGN / INTERACTION / CREATIVE EXPERIMENT</span><span className="featured-link">ENTER THE EXPERIMENT ↗</span></div>
+            <div className="featured-info"><span className="eyebrow">03 // UNDER CONSTRUCTION · OPEN TO EVERYONE</span><h3 className="display">THE STORY OF GRAPHICAL EVOLUTION.</h3><p>Born from the philosophy of Third Axis Creative: creativity should never stand still. A living exploration of design, technology and human curiosity, driven by our ambition to grow alongside the brands we collaborate with. Unfinished by design.</p><span className="featured-tags">GENERATIVE DESIGN / INTERACTION / CREATIVE EXPERIMENT</span><span className="featured-link">ENTER THE EXPERIMENT ↗</span></div>
           </a></Reveal>
         </section>
         <Showcase
@@ -60,22 +64,6 @@ function App() {
 
         <SampleSystems />
 
-        <Showcase
-          id="offset"
-          variant="navy"
-          index="02"
-          labelColor="#4169FF"
-          title={<>OFF SET&nbsp;<span style={{color:"#4169FF"}}>≠</span></>}
-          copy="DIFFERENT BY DESIGN. OFF SET is our independent apparel and graphic streetwear label — original pieces made for people who see things differently. Not made to match."
-          ctaLabel="Explore OFF SET ↗"
-          ctaHref="https://shop.thirdaxis.co.uk"
-          ctaClass="btn-outline-navy"
-          stats={[
-            { num: "HOODIES", label: "" },
-            { num: "TEES", label: "" },
-            { num: "ACCESSORIES", label: "" },
-          ]}
-        />
 
         <Contact />
       </main>
