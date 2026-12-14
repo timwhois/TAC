@@ -50,6 +50,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
 // ---- Scene constants (match the Blender hero camera) ----------------------
 // Blender: camera at (-0.25, 2.0, 1.6), looking +Y, 24 mm on a 36 mm sensor, shift_y -0.07.
@@ -115,7 +116,8 @@ function resize(){
 addEventListener('resize', resize);
 
 // ---- Load the baked set ---------------------------------------------------
-new GLTFLoader().load(MODEL, (gltf) => {
+const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+new GLTFLoader().setDRACOLoader(draco).load(MODEL, (gltf) => {
   gltf.scene.traverse((o) => {
     if (!o.isMesh) return;
     const src = Array.isArray(o.material) ? o.material : [o.material];
