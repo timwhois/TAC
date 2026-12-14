@@ -2247,3 +2247,35 @@ html,body { overflow-x:clip; }
   :root:root #contact .contact-form input { height: 40px !important; min-height: 40px !important; }
   :root:root #contact .contact-form textarea { height: 48px !important; min-height: 48px !important; }
 }
+
+
+/* Shootless flagship — distinct from the parent studio, with no change in section order. */
+.nav .nav-shootless,.nav-overlay .nav-shootless{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:700}
+.nav .nav-shootless-dot,.nav-overlay .nav-shootless-dot{display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#F3A12A}
+#top .axis-film-actions .axis-shootless-shortcut{color:#f2f0eb;border-color:#F3A12A;background:transparent}
+#top .axis-film-actions .axis-shootless-shortcut:hover{color:#1A1A1A;background:#F3A12A}
+#top .axis-film-actions .axis-shootless-shortcut span{color:#F3A12A}
+#top .axis-film-actions .axis-shootless-shortcut:hover span{color:#1A1A1A}
+@media(max-width:700px){#top .axis-film-panel-one .axis-film-actions{flex-wrap:wrap!important}#top .axis-film-actions .axis-shootless-shortcut{flex:1 0 100%;justify-content:space-between}}
+#shootless.showcase{background:#0A0A0C!important;color:#F4F4F1;border-block:1px solid #F3A12A66}
+#shootless .showcase-label,#shootless .showcase-stat-num{color:#F3A12A!important}
+#shootless .showcase-copy .shootless-unified-headline{font-weight:400;line-height:.95}
+#shootless .showcase-copy .shootless-flagship-cta{background:#F3A12A!important;border:1px solid #F3A12A!important;color:#1A1A1A!important}
+#shootless .showcase-copy .shootless-flagship-cta:hover{background:#FFD08A!important;color:#1A1A1A!important}
+#shootless .shootless-proof{grid-area:editorial;margin:0;min-width:0;width:100%;border:1px solid #ffffff28;background:#111113}
+.shootless-proof-head{display:grid;grid-template-columns:1fr 1fr;gap:1px;color:#F4F4F1;font:600 clamp(9px,1vw,11px)/1.35 var(--font-body,Barlow,sans-serif);letter-spacing:.09em}
+.shootless-proof-head span{padding:10px 8px}
+.shootless-proof-head span:last-child{color:#F3A12A}
+.shootless-proof-images{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ffffff24;height:clamp(220px,35vw,480px)}
+.shootless-proof-input{display:grid;grid-template-rows:1fr 1.2fr .7fr;gap:1px;min-height:0;min-width:0;background:#F4F4F1}
+.shootless-proof-input img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;background:#F4F4F1}
+.shootless-proof-output{min-width:0;min-height:0;background:#1A1A1A}
+.shootless-proof-output img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.shootless-proof-output img[hidden]{display:none!important}
+.shootless-proof-tabs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ffffff28}
+.shootless-proof-tabs button{font:700 11px/1.4 var(--font-body,Barlow,sans-serif);letter-spacing:.08em;padding:12px 8px;background:#1A1A1A;color:#F4F4F1;border:0;cursor:pointer;border-radius:0}
+.shootless-proof-tabs button[aria-pressed=true]{background:#F3A12A;color:#1A1A1A}
+.shootless-proof-tabs button:focus-visible{outline:2px solid white;outline-offset:-3px}
+.shootless-proof figcaption{font-size:11px;line-height:1.4;color:#aaa;padding:8px 10px}
+@media(min-width:1025px) and (min-height:600px){:root:root #shootless .shootless-proof-images{height:clamp(200px,calc(var(--fit) - 2 * var(--fit-pad) - 230px),440px)}}
+@media(max-width:899px){#shootless .shootless-proof{order:1}#shootless .showcase-copy{order:0!important}#shootless .showcase-stats{order:2!important}.shootless-proof-images{height:clamp(230px,66vw,420px)}}
