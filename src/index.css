@@ -2279,3 +2279,33 @@ html,body { overflow-x:clip; }
 .shootless-proof figcaption{font-size:11px;line-height:1.4;color:#aaa;padding:8px 10px}
 @media(min-width:1025px) and (min-height:600px){:root:root #shootless .shootless-proof-images{height:clamp(200px,calc(var(--fit) - 2 * var(--fit-pad) - 230px),440px)}}
 @media(max-width:899px){#shootless .shootless-proof{order:1}#shootless .showcase-copy{order:0!important}#shootless .showcase-stats{order:2!important}.shootless-proof-images{height:clamp(230px,66vw,420px)}}
+
+
+/* Opening editorial portfolio mosaic. Square, overlapping frames; readable live copy. */
+#top.axis-film,#top .axis-film-sticky{background:#0A0A0C!important}
+#top .axis-film-sticky{isolation:isolate;overflow:hidden!important}
+#top .axis-film-panel-one{background:none!important;isolation:auto;z-index:2}
+#top .axis-hero-mosaic{position:absolute;inset:0 0 0 20%;overflow:hidden;z-index:0;pointer-events:none;background:#0A0A0C}
+#top .axis-hero-mosaic::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;background:linear-gradient(90deg,#0A0A0C 0%,rgba(10,10,12,.98) 12%,rgba(10,10,12,.88) 26%,rgba(10,10,12,.45) 46%,rgba(10,10,12,.06) 72%,transparent 100%)}
+#top .axis-hero-tile{position:absolute;box-sizing:border-box;border:clamp(4px,.48vw,8px) solid #0A0A0C;outline:1px solid #ffffff14;background:#0A0A0C;overflow:hidden;border-radius:0;box-shadow:none}
+#top .axis-hero-tile[hidden]{display:none!important}
+#top .axis-hero-tile img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+#top .axis-hero-tile-0{left:0%;top:-5%;width:35%;height:59%;z-index:3}
+#top .axis-hero-tile-1{left:32%;top:-3%;width:31%;height:29%;z-index:5}
+#top .axis-hero-tile-2{left:61%;top:-2%;width:42%;height:31%;z-index:4}
+#top .axis-hero-tile-3{left:33%;top:25%;width:27%;height:31%;z-index:6}
+#top .axis-hero-tile-4{left:58%;top:26%;width:44%;height:34%;z-index:7}
+#top .axis-hero-tile-5{left:82%;top:55%;width:20%;height:35%;z-index:12}
+#top .axis-hero-tile-6{left:0%;top:51%;width:38%;height:28%;z-index:5}
+#top .axis-hero-tile-7{left:35%;top:54%;width:49%;height:30%;z-index:10}
+#top .axis-hero-tile-8{left:0%;top:76%;width:39%;height:31%;z-index:4}
+#top .axis-hero-tile-9{left:37%;top:82%;width:65%;height:26%;z-index:8}
+#top .axis-film-panel-one p{color:#e0e0df;text-shadow:0 1px 5px #0A0A0C}
+#top .axis-film-panel-one h1{text-shadow:0 2px 12px #0A0A0C80}
+#top .axis-film-actions a:not(:first-child){color:#F4F4F1;background:#0A0A0C99}
+#top .axis-film-actions a:not(:first-child):hover{color:#1A1A1A;background:#F3A12A}
+@media(max-width:700px){
+ #top .axis-hero-mosaic{inset:0 -20% 0 5%}
+ #top .axis-hero-mosaic::after{background:linear-gradient(180deg,rgba(10,10,12,.18) 0%,rgba(10,10,12,.76) 24%,rgba(10,10,12,.94) 48%,#0A0A0C 90%),linear-gradient(90deg,#0A0A0C 0%,rgba(10,10,12,.8) 22%,transparent 100%)}
+ #top .axis-hero-tile{border-width:4px}
+}
