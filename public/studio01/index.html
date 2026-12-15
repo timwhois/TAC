@@ -60,6 +60,10 @@ const LENS_MM = 24, SENSOR_W = 36, ASPECT = 16 / 9;
 const SHIFT_Y = -0.07;               // Blender lens shift, fraction of sensor width
 const LEAN_MAX = 0.15;               // metres either side, same as the greybox test
 const SMOOTH = 0.08;                 // per-frame easing toward the target lean
+const TILT_MAX = THREE.MathUtils.degToRad(8);  // head-tracking roll cap
+const TILT_GAIN = 0.6;               // share of your head tilt passed to the camera
+const DOLLY_IN = 0.30, DOLLY_OUT = 0.20;  // metres toward / away from the door
+const DOLLY_GAIN = 1.2;              // metres per unit change in apparent eye spacing
 const MODEL = '/studio01/studio01.glb';
 
 const frame = document.getElementById('frame');
@@ -143,6 +147,8 @@ new GLTFLoader().setDRACOLoader(draco).load(MODEL, (gltf) => {
 
 // ---- Lean input: mouse/touch first, optional webcam -----------------------
 let target = 0, lean = 0, tracking = false;
+let tiltTarget = 0, tilt = 0;
+let dollyTarget = 0, dolly = 0, eyeBase = 0, eyeSamples = 0;
 function setFromPointer(clientX){
   const r = frame.getBoundingClientRect();
   const n = THREE.MathUtils.clamp((clientX - r.left) / r.width * 2 - 1, -1, 1);
@@ -175,6 +181,7 @@ camBtn.addEventListener('click', async () => {
 });
 function stopTracking(){
   tracking = false;
+  tiltTarget = 0; dollyTarget = 0; eyeBase = 0; eyeSamples = 0;
   if (video && video.srcObject) video.srcObject.getTracks().forEach(t => t.stop());
   camBtn.setAttribute('aria-pressed', 'false'); camBtn.textContent = 'Head tracking: off';
 }
@@ -187,14 +194,26 @@ function readHead(){
   // nose tip x in [0,1]; webcam is mirrored, so moving your head right = lean right
   const n = THREE.MathUtils.clamp((0.5 - lm[1].x) * 3.0, -1, 1);
   target = n * LEAN_MAX;
+  // head tilt: angle of the line between the outer eye corners (33, 263), in pixels
+  const vw = video.videoWidth || 320, vh = video.videoHeight || 240;
+  const roll = Math.atan2((lm[263].y - lm[33].y) * vh, (lm[263].x - lm[33].x) * vw);
+  tiltTarget = THREE.MathUtils.clamp(roll * TILT_GAIN, -TILT_MAX, TILT_MAX);
+  // distance: apparent eye spacing grows as you lean in. Calibrate to your resting
+  // position over the first ~second, then dolly relative to it.
+  const span = Math.hypot((lm[263].x - lm[33].x) * vw, (lm[263].y - lm[33].y) * vh);
+  if (eyeSamples < 30) { eyeBase = (eyeBase * eyeSamples + span) / (eyeSamples + 1); eyeSamples++; return; }
+  dollyTarget = THREE.MathUtils.clamp((span / eyeBase - 1) * DOLLY_GAIN, -DOLLY_OUT, DOLLY_IN);
 }
 
-// ---- Loop: translate only, never rotate -----------------------------------
+// ---- Loop: lean is translation; head tracking adds a gentle roll -----------
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tick(){
   readHead();
   lean += (target - lean) * (reduce ? 0.02 : SMOOTH);
-  camera.position.set(EYE.x + lean, EYE.y, EYE.z);
+  tilt += ((reduce ? 0 : tiltTarget) - tilt) * SMOOTH;
+  dolly += ((reduce ? 0 : dollyTarget) - dolly) * SMOOTH;
+  camera.position.set(EYE.x + lean, EYE.y, EYE.z - dolly);   // -z is down the corridor
+  camera.rotation.set(0, 0, tilt);
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
