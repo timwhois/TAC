@@ -64,8 +64,10 @@ const TILT_MAX = THREE.MathUtils.degToRad(8);  // head-tracking roll cap
 const TILT_GAIN = 0.6;               // share of your head tilt passed to the camera
 const DOLLY_IN = 0.30, DOLLY_OUT = 0.20;  // metres toward / away from the door
 const DOLLY_GAIN = 1.2;              // metres per unit change in apparent eye spacing
-const YAW_MAX = THREE.MathUtils.degToRad(35);  // look left/right cap
-const YAW_GAIN = 3.5;                // ~15° head turn -> ~30° camera turn, so you can still see the screen
+const YAW_MAX = THREE.MathUtils.degToRad(25);  // look left/right cap
+const YAW_GAIN = 1.2;                // gentle: roughly matches your head turn
+const YAW_DEAD = 0.04;               // ignore small head wobble around centre
+const YAW_SMOOTH = 0.04;             // slower easing than lean, so turns glide
 const MODEL = '/studio01/studio01.glb';
 
 const frame = document.getElementById('frame');
@@ -213,7 +215,9 @@ function readHead(){
     yawBase = (yawBase * eyeSamples + turn) / (eyeSamples + 1);
     eyeSamples++; return;
   }
-  yawTarget = THREE.MathUtils.clamp(-(turn - yawBase) * YAW_GAIN, -YAW_MAX, YAW_MAX);
+  const dt = turn - yawBase;
+  const d = Math.sign(dt) * Math.max(0, Math.abs(dt) - YAW_DEAD);
+  yawTarget = THREE.MathUtils.clamp(-d * YAW_GAIN, -YAW_MAX, YAW_MAX);
   dollyTarget = THREE.MathUtils.clamp((span / eyeBase - 1) * DOLLY_GAIN, -DOLLY_OUT, DOLLY_IN);
 }
 
@@ -225,7 +229,7 @@ function tick(){
   tilt += ((reduce ? 0 : tiltTarget) - tilt) * SMOOTH;
   dolly += ((reduce ? 0 : dollyTarget) - dolly) * SMOOTH;
   camera.position.set(EYE.x + lean, EYE.y, EYE.z - dolly);   // -z is down the corridor
-  yaw += ((reduce ? 0 : yawTarget) - yaw) * SMOOTH;
+  yaw += ((reduce ? 0 : yawTarget) - yaw) * YAW_SMOOTH;
   camera.rotation.set(0, yaw, tilt, 'YXZ');   // turn, then roll
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
