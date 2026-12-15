@@ -64,6 +64,8 @@ const TILT_MAX = THREE.MathUtils.degToRad(8);  // head-tracking roll cap
 const TILT_GAIN = 0.6;               // share of your head tilt passed to the camera
 const DOLLY_IN = 0.30, DOLLY_OUT = 0.20;  // metres toward / away from the door
 const DOLLY_GAIN = 1.2;              // metres per unit change in apparent eye spacing
+const YAW_MAX = THREE.MathUtils.degToRad(35);  // look left/right cap
+const YAW_GAIN = 3.5;                // ~15° head turn -> ~30° camera turn, so you can still see the screen
 const MODEL = '/studio01/studio01.glb';
 
 const frame = document.getElementById('frame');
@@ -149,6 +151,7 @@ new GLTFLoader().setDRACOLoader(draco).load(MODEL, (gltf) => {
 let target = 0, lean = 0, tracking = false;
 let tiltTarget = 0, tilt = 0;
 let dollyTarget = 0, dolly = 0, eyeBase = 0, eyeSamples = 0;
+let yawTarget = 0, yaw = 0, yawBase = 0;
 function setFromPointer(clientX){
   const r = frame.getBoundingClientRect();
   const n = THREE.MathUtils.clamp((clientX - r.left) / r.width * 2 - 1, -1, 1);
@@ -181,7 +184,7 @@ camBtn.addEventListener('click', async () => {
 });
 function stopTracking(){
   tracking = false;
-  tiltTarget = 0; dollyTarget = 0; eyeBase = 0; eyeSamples = 0;
+  tiltTarget = 0; dollyTarget = 0; eyeBase = 0; eyeSamples = 0; yawTarget = 0; yawBase = 0;
   if (video && video.srcObject) video.srcObject.getTracks().forEach(t => t.stop());
   camBtn.setAttribute('aria-pressed', 'false'); camBtn.textContent = 'Head tracking: off';
 }
@@ -191,8 +194,10 @@ function readHead(){
   const res = landmarker.detectForVideo(video, performance.now());
   const lm = res.faceLandmarks && res.faceLandmarks[0];
   if (!lm) return;
-  // nose tip x in [0,1]; webcam is mirrored, so moving your head right = lean right
-  const n = THREE.MathUtils.clamp((0.5 - lm[1].x) * 3.0, -1, 1);
+  // eye midpoint x in [0,1] (not the nose, so turning your head doesn't also slide you);
+  // the raw webcam image is unmirrored, so moving your head right = lean right
+  const midX = (lm[33].x + lm[263].x) / 2;
+  const n = THREE.MathUtils.clamp((0.5 - midX) * 3.0, -1, 1);
   target = n * LEAN_MAX;
   // head tilt: angle of the line between the outer eye corners (33, 263), in pixels
   const vw = video.videoWidth || 320, vh = video.videoHeight || 240;
@@ -201,7 +206,14 @@ function readHead(){
   // distance: apparent eye spacing grows as you lean in. Calibrate to your resting
   // position over the first ~second, then dolly relative to it.
   const span = Math.hypot((lm[263].x - lm[33].x) * vw, (lm[263].y - lm[33].y) * vh);
-  if (eyeSamples < 30) { eyeBase = (eyeBase * eyeSamples + span) / (eyeSamples + 1); eyeSamples++; return; }
+  // turn: how far the nose tip sits off the eye midpoint, relative to eye spacing
+  const turn = (midX - lm[1].x) * vw / span;   // + when you turn to your right
+  if (eyeSamples < 30) {
+    eyeBase = (eyeBase * eyeSamples + span) / (eyeSamples + 1);
+    yawBase = (yawBase * eyeSamples + turn) / (eyeSamples + 1);
+    eyeSamples++; return;
+  }
+  yawTarget = THREE.MathUtils.clamp(-(turn - yawBase) * YAW_GAIN, -YAW_MAX, YAW_MAX);
   dollyTarget = THREE.MathUtils.clamp((span / eyeBase - 1) * DOLLY_GAIN, -DOLLY_OUT, DOLLY_IN);
 }
 
@@ -213,7 +225,8 @@ function tick(){
   tilt += ((reduce ? 0 : tiltTarget) - tilt) * SMOOTH;
   dolly += ((reduce ? 0 : dollyTarget) - dolly) * SMOOTH;
   camera.position.set(EYE.x + lean, EYE.y, EYE.z - dolly);   // -z is down the corridor
-  camera.rotation.set(0, 0, tilt);
+  yaw += ((reduce ? 0 : yawTarget) - yaw) * SMOOTH;
+  camera.rotation.set(0, yaw, tilt, 'YXZ');   // turn, then roll
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
