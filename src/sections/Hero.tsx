@@ -119,15 +119,16 @@ export function Hero() {
         
 
         <div className="axis-film-panel axis-film-panel-one">
-          <div className="axis-film-kicker"><span className="axis-film-dot" /> IDEAS MADE REAL. </div>
-          <h1>CREATIVE THINKING.<br /><em>TECHNICAL EXECUTION.</em></h1>
-          <p className="axis-hero-desktop-copy">We help brands, photography studios and creative teams create better content, streamline production and solve technical challenges. From commercial photography and production management to 3D, AI and bespoke studio systems — creative expertise grounded in real-world experience.</p>
-          <p className="axis-hero-mobile-copy">Independent creative production, photography, design and technology. Grounded in real-world experience.</p>
-          <div className="axis-film-actions"><a href="#services">EXPLORE OUR SERVICES <span aria-hidden="true">↗</span></a><a href="#contact">DISCUSS A PROJECT <span aria-hidden="true">↗</span></a><a className="axis-shootless-shortcut" href="#shootless"><span className="axis-shootless-desktop-label">DISCOVER SHOOTLESS</span><span className="axis-shootless-mobile-label">SHOOTLESS</span> <span className="axis-hero-arrow" aria-hidden="true">↗</span></a></div>
-          <a className="axis-scroll-cue" href="#portfolio" aria-label="Scroll to explore our portfolio" onClick={e => { const portfolio = document.getElementById("portfolio"); if (!portfolio || portfolio.hidden) { e.preventDefault(); document.getElementById("featured-projects")?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }) } }}><span>SCROLL TO EXPLORE</span><span aria-hidden="true">↓</span></a>
+          <div className="axis-film-kicker"><span className="axis-film-dot" /> THINK / MAKE / EVOLVE</div>
+          <h1>CONTENT AT THE PACE<br /><em>YOUR RANGE MOVES.</em></h1>
+          <p className="axis-hero-desktop-copy">Photography, on-model imaging, 3D and studio systems for UK fashion, lifestyle and product brands. We fix the bottlenecks between sample and live page.</p>
+          <p className="axis-hero-mobile-copy">Photography, on-model imaging, 3D and studio systems for UK fashion and product brands.</p>
+          <p className="axis-hero-proof">STUDIO-BUILT. HUMAN-DIRECTED. PRODUCTION-READY.</p>
+          <div className="axis-film-actions"><a href="#contact" data-offer="pilot">REQUEST A FREE GARMENT TEST <span aria-hidden="true">↗</span></a><a href="#contact">DISCUSS A PROJECT <span aria-hidden="true">↗</span></a></div>
+          <a className="axis-scroll-cue" href="#portfolio" aria-label="Scroll to explore our portfolio" onClick={e => { const portfolio = document.getElementById("portfolio"); if (!portfolio || portfolio.hidden) { e.preventDefault(); document.getElementById("founder")?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }) } }}><span>SCROLL TO EXPLORE</span><span aria-hidden="true">↓</span></a>
         </div>
 
-        <div className="axis-film-bottom"><span>THINK / MAKE / EVOLVE</span><span>SCROLL TO EXPLORE ↓</span><span>01 / 01</span></div>
+        <div className="axis-film-bottom"><span>52.6326° N 0.2864° W · PETERBOROUGH, UK</span><span>SCROLL TO EXPLORE ↓</span><span>01 / 06</span></div>
       </div>
     </section>
   )
