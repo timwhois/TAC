@@ -2351,3 +2351,61 @@ html,body { overflow-x:clip; }
  #top .axis-hero-mosaic{height:168px}
  #top .axis-film-panel-one{padding-top:138px!important}
 }
+
+/* Opening hero service strip: small line symbols for the core disciplines,
+   between the intro copy and the actions. */
+#top .axis-hero-services {
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px 0;
+  margin:clamp(22px,3.2vh,34px) 0 0;
+  padding:0;
+}
+#top .axis-hero-services li { display:flex; align-items:center; }
+#top .axis-hero-services li + li::before {
+  content:"";
+  width:1px;
+  height:16px;
+  margin:0 clamp(10px,.95vw,15px);
+  background:rgba(244,244,241,.24);
+}
+#top .axis-hero-services a {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#e0e0df;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  text-decoration:none;
+  text-shadow:0 1px 5px #0A0A0C;
+  transition:color .2s;
+}
+#top .axis-hero-services svg {
+  flex:none;
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:#2FA976;
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 1px 4px #0A0A0C);
+  transition:stroke .2s;
+}
+#top .axis-hero-services a:hover { color:#F4F4F1; }
+#top .axis-hero-services a:hover svg { stroke:#F3A12A; }
+#top .axis-hero-services a:focus-visible { outline:2px solid #F3A12A; outline-offset:4px; }
+@media (max-width:700px) {
+  #top .axis-film-panel-one .axis-hero-services {
+    gap:12px 20px;
+    margin:0 0 17px !important;
+  }
+  #top .axis-hero-services li + li::before { display:none; }
+  #top .axis-hero-services a { font-size:10px; letter-spacing:.12em; gap:8px; }
+  #top .axis-hero-services svg { width:18px; height:18px; }
+}
