@@ -17,6 +17,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/
 const PLACEHOLDER = "[Tim:"
 
 export function journalMode(env = process.env) {
+  if (env.VERCEL_ENV === "production") return "production"
   if (env.VERCEL_ENV === "preview") return "preview"
   if (env.JOURNAL_DEV === "1") return "dev"
   return "production"
@@ -160,11 +161,18 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;")
 }
 
+function safeHref(href) {
+  return href.startsWith("/") || href.startsWith("https://") || href.startsWith("mailto:")
+}
+
 function inline(text) {
   let html = escapeHtml(text)
+  html = html.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, href) => {
+    if (!(href.startsWith("/") || href.startsWith("https://"))) return alt
+    return `<img src="${href}" alt="${alt}" loading="lazy" decoding="async">`
+  })
   html = html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
-    const safe = href.startsWith("/") || href.startsWith("https://") || href.startsWith("mailto:")
-    if (!safe) return label
+    if (!safeHref(href)) return label
     const ext = href.startsWith("https://") && !href.startsWith(SITE) ? ' target="_blank" rel="noopener"' : ""
     return `<a href="${href}"${ext}>${label}</a>`
   })
@@ -175,6 +183,10 @@ function inline(text) {
 
 function isListItem(line) {
   return /^\s*[-*]\s+/.test(line) || /^\s*\d+\.\s+/.test(line)
+}
+
+function isBlockStart(line) {
+  return /^#{2,3}\s+/.test(line) || isListItem(line) || /^>\s?/.test(line) || /^!\[[^\]]*\]\([^)\s]+\)$/.test(line.trim())
 }
 
 export function renderMarkdown(markdown) {
@@ -191,6 +203,21 @@ export function renderMarkdown(markdown) {
     if (heading) {
       const level = heading[1].length
       out.push(`<h${level}>${inline(heading[2])}</h${level}>`)
+      i++
+      continue
+    }
+    if (/^>\s?/.test(line)) {
+      const quote = []
+      while (i < lines.length && /^>\s?/.test(lines[i])) {
+        quote.push(lines[i].replace(/^>\s?/, ""))
+        i++
+      }
+      out.push(`<blockquote>${renderMarkdown(quote.join("\n"))}</blockquote>`)
+      continue
+    }
+    const image = line.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/)
+    if (image) {
+      out.push(`<figure class="journal-figure">${inline(line.trim())}</figure>`)
       i++
       continue
     }
@@ -214,7 +241,7 @@ export function renderMarkdown(markdown) {
     }
     const para = [line]
     i++
-    while (i < lines.length && lines[i].trim() && !/^#{2,3}\s+/.test(lines[i]) && !isListItem(lines[i])) {
+    while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i])) {
       para.push(lines[i])
       i++
     }
@@ -225,7 +252,7 @@ export function renderMarkdown(markdown) {
 
 export function splitFaq(body) {
   const lines = body.replace(/\r/g, "").split("\n")
-  const start = lines.findIndex((line) => /^##\s+Frequently asked questions\s*$/.test(line))
+  const start = lines.findIndex((line) => /^##\s+frequently asked questions\s*$/i.test(line))
   if (start === -1) return {before: body, faq: [], after: ""}
   let end = lines.length
   for (let i = start + 1; i < lines.length; i++) {
@@ -268,7 +295,7 @@ function formatDate(value) {
 }
 
 function pageShell({title, description, canonical, robots, image, jsonLd, body, ogType = "website"}) {
-  const ld = jsonLd.map((item) => `<script type="application/ld+json">${JSON.stringify(item)}</script>`).join("\n")
+  const ld = jsonLd.map((item) => `<script type="application/ld+json">${JSON.stringify(item).replaceAll("<", "\\u003c")}</script>`).join("\n")
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -352,19 +379,20 @@ export function renderIndex(articles, mode) {
 
   const empty = `<div class="journal-empty">
     <h2>No articles yet.</h2>
-    <p>The journal will collect practical notes on photography, 3D, retouching, production and studio workflow. New pieces appear here once they are approved.</p>
+    <p>There is nothing to read here yet. Please check back soon.</p>
   </div>`
 
-  const previewNote = showDrafts(mode) && articles.some((article) => !isApproved(article))
-    ? `<p class="journal-draft-note">Preview: draft articles are visible here and are not published.</p>`
+  const hasDraft = articles.some((article) => !isApproved(article))
+  const previewNote = hasDraft
+    ? `<p class="journal-draft-note">Some of the articles below are drafts.</p>`
     : ""
 
   const body = `<main id="main" class="journal">
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Third Axis Creative</a> / <span aria-current="page">Journal</span></nav>
 <section class="wrap hero">
-  <p class="eyebrow">Journal · Third Axis and Shootless</p>
+  <p class="eyebrow">Journal</p>
   <h1>Journal.</h1>
-  <p class="lead">Practical answers on production, photography, 3D and studio workflow. Each article lives on the site that hosts it.</p>
+  <p class="lead">Notes on photography, 3D, production and the day-to-day work of a studio.</p>
 </section>
 <section class="wrap journal-index">
   ${previewNote}
@@ -376,7 +404,7 @@ export function renderIndex(articles, mode) {
     title: "Journal | Third Axis Creative",
     description: "Practical articles from Third Axis Creative and Shootless on photography, 3D, production and studio workflow.",
     canonical: `${SITE}/journal`,
-    robots: "index, follow, max-image-preview:large",
+    robots: hasDraft ? "noindex, nofollow" : "index, follow, max-image-preview:large",
     image: `${SITE}/og-image.png`,
     jsonLd: [
       {"@context": "https://schema.org", "@type": "CollectionPage", name: "Journal", url: `${SITE}/journal`, isPartOf: {"@id": `${SITE}/#organization`}},
@@ -438,7 +466,7 @@ export function renderArticle(article, _mode) {
     ? `<p class="journal-service"><a class="btn" href="${escapeHtml(article.data.service_url)}">Related service</a></p>`
     : ""
   const draftBanner = draft
-    ? `<p class="journal-draft-banner" role="status">Draft. This article is not published and is hidden from the live site.</p>`
+    ? `<div class="wrap"><p class="journal-draft-banner" role="status">Draft</p></div>`
     : ""
   const title = article.data.seo_title || article.data.title
   const canonical = canonicalUrl(article)
@@ -536,27 +564,18 @@ export function updateSitemap(xml, articles) {
 export function writeJournalSite({contentDir, outDir, sitemapPath, mode}) {
   const articles = selectArticles(loadArticles(contentDir), mode)
   mkdirSync(join(outDir, "journal"), {recursive: true})
-  writeFileSync(join(outDir, "journal", "index.html"), renderIndex(articles, mode))
   writeFileSync(join(outDir, "journal.html"), renderIndex(articles, mode))
 
   const journalDir = join(outDir, "journal")
   if (existsSync(journalDir)) {
     for (const name of readdirSync(journalDir)) {
-      if (name === "index.html") continue
       rmSync(join(journalDir, name), {recursive: true, force: true})
     }
   }
 
   for (const article of articles) {
-    const dir = join(outDir, "journal", article.data.slug)
-    mkdirSync(dir, {recursive: true})
-    if (article.data.host === HOST) {
-      writeFileSync(join(dir, "index.html"), renderArticle(article, mode))
-      writeFileSync(join(outDir, "journal", `${article.data.slug}.html`), renderArticle(article, mode))
-    } else {
-      writeFileSync(join(dir, "index.html"), renderRedirect(article))
-      writeFileSync(join(outDir, "journal", `${article.data.slug}.html`), renderRedirect(article))
-    }
+    const html = article.data.host === HOST ? renderArticle(article, mode) : renderRedirect(article)
+    writeFileSync(join(outDir, "journal", `${article.data.slug}.html`), html)
   }
 
   if (sitemapPath && existsSync(sitemapPath)) {

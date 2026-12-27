@@ -11,6 +11,9 @@ import {
   updateSitemap,
   articleJsonLd,
   canonicalUrl,
+  journalMode,
+  renderMarkdown,
+  splitFaq,
 } from "./journal.mjs"
 
 const ROOT_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
@@ -78,12 +81,14 @@ describe("journal approval gate", () => {
     const sitemap = join(out, "sitemap.xml")
     writeFileSync(sitemap, ROOT_SITEMAP)
     writeJournalSite({contentDir: dir, outDir: out, sitemapPath: sitemap, mode: "production"})
-    const index = readFileSync(join(out, "journal", "index.html"), "utf8")
+    const index = readFileSync(join(out, "journal.html"), "utf8")
     assert.match(index, /Live piece/)
     assert.doesNotMatch(index, /Hidden draft/)
     assert.doesNotMatch(index, /Secret draft sentence/)
-    assert.equal(existsSync(join(out, "journal", "hidden-draft", "index.html")), false)
-    const live = readFileSync(join(out, "journal", "live-piece", "index.html"), "utf8")
+    assert.equal(existsSync(join(out, "journal", "index.html")), false)
+    assert.equal(existsSync(join(out, "journal", "hidden-draft.html")), false)
+    assert.equal(existsSync(join(out, "journal", "live-piece", "index.html")), false)
+    const live = readFileSync(join(out, "journal", "live-piece.html"), "utf8")
     assert.match(live, /Live piece/)
     rmSync(out, {recursive: true, force: true})
   })
@@ -207,16 +212,64 @@ describe("journal structured data and sitemap", () => {
     const sitemap = join(out, "sitemap.xml")
     writeFileSync(sitemap, ROOT_SITEMAP)
     writeJournalSite({contentDir: dir, outDir: out, sitemapPath: sitemap, mode: "preview"})
-    const html = readFileSync(join(out, "journal", "review-me", "index.html"), "utf8")
+    const html = readFileSync(join(out, "journal", "review-me.html"), "utf8")
     assert.match(html, /noindex, nofollow/)
     assert.match(html, /Draft/)
-    const index = readFileSync(join(out, "journal", "index.html"), "utf8")
+    const index = readFileSync(join(out, "journal.html"), "utf8")
     assert.match(index, /Review me/)
     assert.match(index, /Draft/)
+    assert.match(index, /noindex, nofollow/)
     const xml = readFileSync(sitemap, "utf8")
     assert.doesNotMatch(xml, /review-me/)
-    assert.equal(readdirSync(join(out, "journal")).includes("review-me"), true)
+    assert.deepEqual(readdirSync(join(out, "journal")), ["review-me.html"])
+    assert.equal(existsSync(join(out, "journal", "index.html")), false)
     rmSync(dir, {recursive: true, force: true})
     rmSync(out, {recursive: true, force: true})
+  })
+})
+
+describe("journal tidy-up rules", () => {
+  it("never shows drafts when VERCEL_ENV is production", () => {
+    assert.equal(journalMode({VERCEL_ENV: "production", JOURNAL_DEV: "1"}), "production")
+    assert.equal(journalMode({VERCEL_ENV: "preview", JOURNAL_DEV: "1"}), "preview")
+  })
+
+  it("fails an approved article when a [Tim: placeholder is in the front matter", () => {
+    const bad = mkdtempSync(join(tmpdir(), "journal-front-placeholder-"))
+    writeContent(bad, {
+      "front-note.md": article({slug: "front-note"}).replace('description: "Summary for front-note."', 'description: "Summary [Tim: rewrite this]"'),
+    })
+    assert.throws(() => selectArticles(loadArticles(bad), "production"), /\[Tim: placeholder/)
+    rmSync(bad, {recursive: true, force: true})
+  })
+
+  it("matches the FAQ heading case-insensitively and keeps answer paragraphs", () => {
+    const {faq} = splitFaq("Intro\n\n## frequently asked questions\n\n### Can we start?\n\nYes.\n\nOnly with one owner.\n\n## Talk it through\n\nEmail us.\n")
+    assert.equal(faq.length, 1)
+    assert.match(faq[0].answer, /Yes\.\n\nOnly with one owner\./)
+    const html = renderMarkdown(faq[0].answer)
+    assert.match(html, /<p>Yes\.<\/p>/)
+    assert.match(html, /<p>Only with one owner\.<\/p>/)
+  })
+
+  it("renders body images, blockquotes and allowed links", () => {
+    const html = renderMarkdown("See ![Studio rail](/portfolio/third-axis-02.webp).\n\n> Keep one record.\n\nRead [the guide](https://www.thirdaxis.co.uk/sample-management-system) or [email](mailto:hello@thirdaxis.co.uk).")
+    assert.match(html, /<img src="\/portfolio\/third-axis-02.webp" alt="Studio rail"/)
+    assert.match(html, /<blockquote>/)
+    assert.match(html, /Keep one record/)
+    assert.match(html, /href="https:\/\/www\.thirdaxis\.co\.uk\/sample-management-system"/)
+    assert.match(html, /href="mailto:hello@thirdaxis\.co\.uk"/)
+  })
+
+  it("escapes < in JSON-LD and keeps visitor copy free of approval mechanics", () => {
+    const dir = mkdtempSync(join(tmpdir(), "journal-escape-"))
+    writeContent(dir, {"angle-piece.md": article({slug: "angle-piece", title: "Use <care> on set"})})
+    const html = renderJournalRequest(dir, "/journal/angle-piece", "production").html
+    assert.match(html, /\\u003ccare>/)
+    assert.doesNotMatch(html, /<script type="application\/ld\+json">[^<]*<care>/)
+    const index = renderJournalRequest(dir, "/journal", "production").html
+    assert.doesNotMatch(index, /approved|hosts it|host site/i)
+    assert.match(index, /Notes on photography, 3D, production and the day-to-day work of a studio\./)
+    rmSync(dir, {recursive: true, force: true})
   })
 })
