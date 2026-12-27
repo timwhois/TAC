@@ -92,7 +92,9 @@ function App() {
             <a href="https://www.linkedin.com/company/third-axis-creative/" target="_blank" rel="noopener noreferrer">
               LINKEDIN
             </a>
-            <a href="/dictionary.html">DICTIONARY</a>\n            <a href="/creative-cooperative">THE CO-OPERATIVE</a>
+            <a href="/dictionary.html">DICTIONARY</a>
+            <a href="/journal">JOURNAL</a>
+            <a href="/creative-cooperative">THE CO-OPERATIVE</a>
             <a href="/about">ABOUT</a>
             <a href="/#contact">GET IN TOUCH</a>
           </div>

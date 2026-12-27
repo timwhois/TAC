@@ -37,4 +37,4 @@ Static SEO pages live in `public/*.html` and are generated from `tools/content.p
 
     python3 tools/build_pages.py
 
-`npm run build` also pre-renders the homepage into `dist/index.html`.
+`npm run build` also pre-renders the homepage into `dist/index.html` and writes the journal from `content/journal`. See `content/journal/README.md`.
