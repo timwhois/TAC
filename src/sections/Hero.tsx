@@ -176,7 +176,7 @@ export function Hero() {
 
         <div className="axis-film-panel axis-film-panel-one">
           <div className="axis-film-kicker"><span className="axis-film-dot" /> IDEAS MADE REAL. </div>
-          <h1>CREATIVE THINKING.<br /><em>TECHNICAL EXECUTION.</em></h1>
+          <h1>WE MAKE BIG IDEAS<br /> <em>FIT YOUR BUDGET.</em></h1>
           <p className="axis-hero-desktop-copy">We help brands, photography studios and creative teams create better content, streamline production and solve technical challenges. From commercial photography and production management to 3D, AI and bespoke studio systems — creative expertise grounded in real-world experience.</p>
           <p className="axis-hero-mobile-copy">Independent creative production, photography, design and technology. Grounded in real-world experience.</p>
           <ul className="axis-hero-services" aria-label="What we do">
