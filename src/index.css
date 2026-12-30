@@ -2396,3 +2396,8 @@ html,body { overflow-x:clip; }
   #top .axis-hero-services a { font-size:10px; letter-spacing:.12em; gap:8px; }
   #top .axis-hero-services svg { width:18px; height:18px; }
 }
+
+/* Desktop section snapping can interrupt a long animated jump to the enquiry form. */
+@media (min-width:1025px) and (min-height:600px) {
+  html:has(#contact:target) { scroll-behavior:auto; }
+}
