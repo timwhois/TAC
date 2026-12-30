@@ -175,10 +175,9 @@ export function Hero() {
         
 
         <div className="axis-film-panel axis-film-panel-one">
-          <div className="axis-film-kicker"><span className="axis-film-dot" /> IDEAS MADE REAL. </div>
-          <h1>WE MAKE BIG IDEAS<br /> <em>FIT YOUR BUDGET.</em></h1>
-          <p className="axis-hero-desktop-copy">We help brands, photography studios and creative teams create better content, streamline production and solve technical challenges. From commercial photography and production management to 3D, AI and bespoke studio systems — creative expertise grounded in real-world experience.</p>
-          <p className="axis-hero-mobile-copy">Independent creative production, photography, design and technology. Grounded in real-world experience.</p>
+          <div className="axis-film-kicker"><span className="axis-film-dot" /> UK-BASED INDEPENDENT CREATIVE STUDIO</div>
+          <h1>BIGGER IDEAS.<br /> <em>SMARTER PRODUCTION.</em></h1>
+          <p className="axis-hero-copy">We bring photography, CGI, design and technology together to help brands create more, spend smarter and push creative boundaries.</p>
           <ul className="axis-hero-services" aria-label="What we do">
             {HERO_SERVICES.map((svc) => (
               <li key={svc.label}>
@@ -189,7 +188,10 @@ export function Hero() {
               </li>
             ))}
           </ul>
-          <div className="axis-film-actions"><a href="#services">EXPLORE OUR SERVICES <span aria-hidden="true">↗</span></a><a href="#contact">DISCUSS A PROJECT <span aria-hidden="true">↗</span></a><a className="axis-shootless-shortcut" href="#shootless"><span className="axis-shootless-desktop-label">DISCOVER SHOOTLESS</span><span className="axis-shootless-mobile-label">SHOOTLESS</span> <span className="axis-hero-arrow" aria-hidden="true">↗</span></a></div>
+          <div className="axis-film-actions">
+            <a href="/work">EXPLORE OUR WORK <span aria-hidden="true">↗</span></a>
+            <a href="#contact">DISCUSS A PROJECT <span aria-hidden="true">↗</span></a>
+          </div>
           <a className="axis-scroll-cue" href="#portfolio" aria-label="Scroll to explore our portfolio" onClick={e => { const portfolio = document.getElementById("portfolio"); if (!portfolio || portfolio.hidden) { e.preventDefault(); document.getElementById("featured-projects")?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }) } }}><span>SCROLL TO EXPLORE</span><span aria-hidden="true">↓</span></a>
         </div>
 
