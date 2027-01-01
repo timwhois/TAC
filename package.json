@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/prepare-sample-image.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node prerender.mjs && node scripts/build-shared-nav.mjs",
+    "build": "node scripts/prepare-sample-image.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node prerender.mjs && node scripts/build-journal.mjs && node scripts/build-shared-nav.mjs",
     "lint": "oxlint",
+    "test": "node --test scripts/journal.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

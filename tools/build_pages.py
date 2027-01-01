@@ -72,7 +72,7 @@ def footer(current=None):
     return f'''<footer class="sfoot">
   <div class="wrap fgrid">
     <div><a href="/" class="wm"><span>THIRD AXIS</span><span>CREATIVE&nbsp;<b>//</b></span></a>
-      <p class="muted">Production studio · Peterborough, UK<br><a href="/about">About the studio</a><br><a href="mailto:hello@thirdaxis.co.uk">hello@thirdaxis.co.uk</a></p></div>
+      <p class="muted">Production studio · Peterborough, UK<br><a href="/about">About the studio</a><br><a href="/journal">Journal</a><br><a href="mailto:hello@thirdaxis.co.uk">hello@thirdaxis.co.uk</a></p></div>
     <nav aria-label="Services"><h2 class="fh">Services</h2><ul>{svc}</ul></nav>
     <div><h2 class="fh">Studio family</h2><p class="fl">{fam}</p><h2 class="fh">Follow</h2><p class="fl">{soc}</p></div>
   </div>
